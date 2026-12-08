@@ -1,84 +1,79 @@
 # Code secret
 
-Code secret est un jeu de déduction pour une personne, inspiré du Mastermind. Il faut retrouver quatre couleurs en dix essais maximum. Ce projet individuel est réalisé à la HEG Genève avec l’aide de Codex pour le développement, les vérifications et la documentation.
+Code secret est un jeu individuel de déduction inspiré du Mastermind : il faut retrouver quatre couleurs en dix essais maximum. Ce projet est réalisé à la HEG Genève avec l’aide de Codex pour le développement, les vérifications et la documentation.
 
 **[Jouer en ligne](https://davaub.github.io/Mastermind/)** · **[Consulter le dépôt GitHub](https://github.com/Davaub/Mastermind)**
 
-## État actuel — 8 décembre 2026
+## État du projet
 
-Le jeu est publié sur GitHub Pages. Il comprend la saisie des propositions, les indices, l’historique, les règles et la nouvelle partie. L’API commune 0.2, qui permet de tester le jeu avec des instructions JavaScript, est intégrée à la même partie que l’interface visible.
+Le jeu publié comprend les propositions modifiables, les indices, l’historique, les règles et la nouvelle partie. L’API commune 0.2 utilise la même partie que l’interface. Les essais décrits plus bas couvrent le jeu public avec Firefox sur Windows, le toucher sur iPhone 16 avec Safari et l’installation sur iPhone avec Safari et sur Windows avec Edge.
 
-Les parcours décrits ci-dessous ont réussi en local et sur le site public, notamment sur iPhone 16 avec Safari et sur Windows avec Firefox. **L’essai de Code secret par un camarade sera organisé plus tard**, avant la remise de J2 ; aucun résultat de cet essai n’est encore disponible.
+**Restent à réaliser :** l’essai de Code secret par un camarade et la capsule vidéo. Le tag `final` sera créé après validation de la version à remettre.
 
-Le jeu fonctionne sans compte, serveur applicatif ni collecte de données personnelles. Il n’intègre aucun paiement, classement en ligne, service d’IA ou clé API.
+Le jeu ne nécessite ni compte ni serveur applicatif et ne collecte aucune donnée personnelle. Il n’intègre ni paiement, classement en ligne, service d’IA ou clé API. Le hors-ligne et les mises à jour en arrière-plan ne sont pas développés.
 
-**Installation comme application Web (PWA) :** les fichiers du projet comprennent le nom « Code secret », une icône personnalisée, un guide et un QR code. L’étudiant a confirmé les parcours d’installation et d’utilisation sur iPhone 16 avec Safari et sur Windows avec Edge, décrits plus bas. L’installation sur Android n’a pas été essayée. Le fonctionnement hors ligne et la gestion des mises à jour en arrière-plan ne sont pas développés.
+## Jouer et comprendre les règles
 
-Le 8 décembre, après un premier ajout depuis Safari utilisant une autre image, l’étudiant a confirmé l’icône correcte, le lancement depuis l’écran d’accueil et les actions principales sur son iPhone 16. La cause du premier affichage incorrect n’est pas établie.
+Choisir une couleur dans chacun des quatre emplacements, modifier les choix si nécessaire, puis cliquer sur **« Valider la proposition »**. L’historique conserve les propositions et leurs indices. **« Nouvelle partie »** permet de recommencer.
 
-## Jouer
+Les règles suivent l’annexe officielle **`code-couleurs-1.0`**, page 4 du [sujet du projet](<doc/Projet — Code secret en couleurs, inspiré du Mastermind.pdf>) :
 
-Choisir une couleur dans chacun des quatre emplacements, modifier les choix si nécessaire, puis appuyer sur **« Valider la proposition »**. L’historique conserve les propositions et leurs indices. **« Nouvelle partie »** permet de recommencer.
-
-### Règles
-
-- Le secret contient quatre couleurs parmi `rouge`, `bleu`, `vert`, `jaune`, `orange` et `violet`. Les répétitions sont autorisées ; l’ordre compte. Le secret reste fixe et caché pendant la partie.
-- Une proposition doit contenir exactement quatre couleurs autorisées. Un refus est expliqué et ne change ni le compteur, ni l’historique, ni les indices précédents. Une proposition valide consomme un essai.
-- Les indices indiquent le nombre de couleurs **bien placées**, puis celui des couleurs **présentes mais mal placées**. Les positions concernées ne sont pas révélées. Chaque occurrence est comptée une seule fois, en commençant par les bien placées.
-- Quatre couleurs bien placées donnent la victoire, y compris au dixième essai. Dix propositions incorrectes donnent la défaite. Après la fin, les propositions ne changent plus la partie et les résultats restent consultables.
+- Le secret contient quatre couleurs parmi `rouge`, `bleu`, `vert`, `jaune`, `orange` et `violet`. Les répétitions sont autorisées et l’ordre compte. Il reste fixe et caché pendant la partie.
+- Une proposition doit contenir exactement quatre couleurs autorisées. Un refus est expliqué, sans changer le compteur, l’historique ou les indices précédents. Une proposition valide consomme un essai.
+- Les indices comptent les couleurs **bien placées**, puis les couleurs **présentes mais mal placées**, parmi les occurrences restantes. Chaque occurrence compte une seule fois ; les positions concernées ne sont pas révélées.
+- Quatre couleurs bien placées donnent la victoire, même au dixième essai. Dix propositions incorrectes donnent la défaite. Après la fin, les propositions ne changent plus la partie et les résultats restent consultables.
 - Une nouvelle partie effectue un nouveau tirage et remet les choix, le compteur, l’historique et les indices à zéro. Le hasard peut produire à nouveau le même secret.
 
-**Exemple officiel :** pour le secret rouge, rouge, bleu, vert, proposer quatre rouges donne **2 bien placées et 0 mal placée**. Les deux rouges du secret sont déjà comptés aux deux premières positions ; il n’en reste aucun pour les deux autres rouges proposés.
+**Exemple officiel :** pour le secret rouge, rouge, bleu, vert, proposer quatre rouges donne **2 bien placées et 0 mal placée**. Les deux rouges du secret sont déjà comptés aux deux premières positions ; aucun ne reste pour les deux autres rouges proposés.
 
-### Clavier et écran tactile
+Chaque couleur est accompagnée de son nom pour pouvoir l’identifier autrement que par son apparence.
 
-Les couleurs sont accompagnées de leur nom. "Tab" passe à la commande suivante, "Maj+Tab" revient en arrière et "Entrée" active un bouton ou un lien. Dans une liste fermée, "Bas/Droite" avance d’une couleur et "Haut/Gauche" recule. Le parcours boucle entre Violet et Rouge ; depuis un emplacement vide, il commence par Rouge en avançant ou Violet en reculant.
+### Choix de conception
 
-Après une validation au clavier, la sélection revient au premier emplacement si la partie continue, ou au premier emplacement vide si la proposition est incomplète. Une nouvelle partie lancée au clavier revient aussi au premier emplacement. Avec la souris ou le toucher, le joueur choisit lui-même la liste à modifier.
+#### Jouer au clavier
 
-Les liens « Aller à la proposition » en haut et « Revenir à la proposition » après les règles apparaissent lorsqu’ils sont atteints au clavier. Le retour rejoint la saisie ou, après la fin, le bouton « Nouvelle partie ». "Tab" reste libre de quitter la page.
+Pour passer d’une commande à la suivante, utilisez **Tab**. **Maj+Tab** permet de revenir en arrière et **Entrée** d’activer un bouton ou un lien. Pour choisir une couleur sans ouvrir la liste, utilisez les flèches : **Bas** ou **Droite** pour avancer, **Haut** ou **Gauche** pour reculer. Après Violet, le parcours reprend à Rouge ; dans l’autre sens, Rouge est suivi de Violet. Depuis un emplacement vide, avancer sélectionne Rouge et reculer sélectionne Violet.
 
-## Installer le jeu et le partager
+Après une validation au clavier, le premier emplacement est automatiquement sélectionné pour préparer l’essai suivant. Si la proposition est incomplète, la sélection revient au premier emplacement encore vide. Ce retour est également prévu après une nouvelle partie lancée au clavier. Avec la souris ou l’écran tactile, vous choisissez vous-même l’emplacement à modifier.
 
-Une PWA est une application Web que les navigateurs compatibles peuvent ajouter à l’écran d’accueil ou aux applications de l’ordinateur. Elle garde ici le nom **Code secret**, avec une icône de quatre pastilles colorées sur fond vert foncé, validée par l’étudiant.
-
-Le lien « Installer le jeu sur mon appareil », en haut de la page, ouvre les instructions. Sur iPhone, elles indiquent d’utiliser Safari, puis **Partager → Sur l’écran d’accueil → Ajouter**, avec « Ouvrir comme app web » activé si cette option apparaît. Sur ordinateur ou Android, utiliser Chrome ou Edge et leur commande d’installation. Safari récent sur Mac propose « Ajouter au Dock ».
-
-Un bouton « Installer Code secret » apparaît lorsque le navigateur fournit une invitation d’installation. Sa présence dépend du navigateur, de ses conditions d’utilisation et d’une éventuelle installation déjà réalisée. Les instructions restent accessibles quand ce bouton n’apparaît pas. Le jeu conserve son accès habituel dans le navigateur.
-
-Le [QR code en PNG](images/qr-code.png) et sa [version SVG pour l’impression](images/qr-code.svg) pointent vers **[le jeu public et son guide d’installation](https://davaub.github.io/Mastermind/#installer)**. Scanner le code avec l’appareil photo du téléphone, puis ouvrir le lien proposé. Pour examiner le guide en local, lancer les fichiers du projet et suivre le lien d’installation.
-
-Une connexion Internet reste nécessaire pour ouvrir l’application publiée. Les parties ne sont pas sauvegardées entre deux ouvertures ou rechargements. L’installation ne donne pas accès à l’API de test par défaut : celle-ci reste réservée à `?test=1`.
+Les liens **« Aller à la proposition »** et **« Revenir à la proposition »** deviennent visibles lorsque vous les atteignez avec Tab. Ils facilitent le retour aux couleurs à choisir. Une fois la partie terminée, **« Revenir à la proposition »** conduit au bouton **« Nouvelle partie »**. Vous pouvez continuer à utiliser Tab pour quitter le jeu et rejoindre les commandes du navigateur.
 
 ## Lancer les fichiers sur son ordinateur
 
-Pour simplement jouer, le lien public suffit. Le lancement local sert à essayer les fichiers du projet avant leur publication.
+Le lien public permet de jouer. Le jeu peut également être lancé en local depuis les fichiers du projet sous Windows :
 
-1. Sous Windows, ouvrir le dossier du projet et lancer `lancer-jeu.cmd`.
-2. Garder la fenêtre ouverte et ouvrir [le jeu local](http://127.0.0.1:8000/).
-3. Fermer la fenêtre ou utiliser Ctrl+C pour arrêter. Il faudra relancer le fichier pour réutiliser cette adresse.
+1. Dans le dossier du projet, lancer `lancer-jeu.cmd` et garder sa fenêtre ouverte.
+2. Ouvrir [le jeu local](http://127.0.0.1:8000/).
+3. Fermer la fenêtre ou utiliser Ctrl+C pour arrêter. Relancer le fichier pour rejouer à cette adresse.
 
-L’adresse `127.0.0.1` désigne cet ordinateur : elle ne fonctionne que pendant le lancement local et ne permet pas d’ouvrir le jeu depuis un téléphone. Le site public reste accessible indépendamment de cette fenêtre.
+Le lancement local nécessite **Node.js**, qui exécute JavaScript hors du navigateur. Si `node --version` fonctionne, vous pouvez aussi lancer `node serveur.mjs` dans un terminal ouvert dans le dossier du projet.
 
-Le lanceur a besoin de **Node.js**, un outil qui exécute JavaScript hors du navigateur. Si `node --version` fonctionne dans un terminal ouvert à la racine du projet, `node serveur.mjs` permet aussi de démarrer. Aucune bibliothèque supplémentaire n’est nécessaire ; le lancement a été vérifié avec Node.js 24.22.3.
+Sur l’ordinateur du projet, `.node-local` peut indiquer au lanceur où trouver le Node.js fourni avec Codex. Ce fichier reste hors de Git et n’est pas fourni avec le dépôt ; son chemin peut devoir être actualisé après une mise à jour. L’installation indépendante de Node.js n’a pas été vérifiée.
 
-Sur l’ordinateur de l’étudiant, le lanceur peut utiliser Node.js fourni avec Codex grâce au fichier `.node-local`. Ce fichier contient un chemin propre à la machine, reste hors de Git et peut nécessiter une actualisation après une mise à jour de Codex. Il n’accompagne pas un téléchargement du dépôt. L’installation indépendante de Node.js n’a pas été vérifiée.
+L’adresse `127.0.0.1` désigne cet ordinateur et fonctionne seulement pendant le lancement local. Le téléphone utilise le lien public.
 
-## Choix de conception avec Codex
+## Travail de l’étudiant et choix avec Codex
 
-**Une application simple à reprendre.** Il y un fichier HTML qui structure la page, un fichier CSS qui définit son apparence et un fichier JavaScript qui gère le jeu. Ces technologies fonctionnent directement dans le navigateur, sans dépendance ajoutée, et conviennent à GitHub Pages. Le moteur, qui applique les règles et conserve la partie, est séparé de l’affichage pour pouvoir tester les règles sans cliquer dans la page.
+**Rôle de l’étudiant :**
+L'étudiant a défini le besoin : un jeu en français, simple, utilisable sur ordinateur et téléphone, développé par petites étapes. Il a essayé les versions locales et publiques, signalé les difficultés au clavier et sur iPhone, puis validé les adaptations. Il a aussi demandé l’installation comme application Web et choisi une icône représentant quatre pastilles.
 
-**Une seule partie pour l’interface et l’API.** Le calcul des indices reste dans `jeu.js`. Le fichier `api-test.js` adapte les actions communes au format imposé par le cours ; les boutons passent par les mêmes commandes. Un essai envoyé par l’API apparaît donc à l’écran, et une action à l’écran se retrouve dans l’état lu par l’API.
+**Travail confié à Codex :**
+Codex a proposé l’organisation technique, développé le jeu et l’API, préparé les tests et la documentation. Ses contrôles sont distingués des essais réels de l’étudiant. Les choix importants et les publications restent soumis à la décision de l’étudiant.
 
-**Des adaptations guidées par les essais de l’étudiant.** Avec le clavier, lors du choix des couleurs, il fallait initialement inverser les flèches après la dernière couleur ; le parcours forme désormais une boucle. Pour faciliter le retour après l’historique et les règles, un lien de retour a été ajouté, visible au clavier. La possibilité de quitter le jeu avec "Tab" est conservée pour éviter d’y bloquer le joueur. Enfin, le retour automatique vers une couleur est réservé au clavier : le toucher pour valdider une proposition avait provoqué l’ouverture involontaire d’une liste sur iPhone, comme expliqué dans les corrections.
+Choix techniques proposés par Codex et validés par l’étudiant :
 
-**Une installation simple, sans gestion du hors-ligne.** Le fichier `manifest.webmanifest` décrit le nom, les icônes et l’ouverture dans une fenêtre d’application. Ses chemins relatifs conservent le sous-dossier `/Mastermind/` sur GitHub Pages. Le module `installation.js` gère uniquement le guide et l’invitation fournie par le navigateur ; il ne lit ni ne modifie la partie. Aucun gestionnaire de cache (« service worker ») n’est ajouté, car il n’est pas nécessaire à cette installation et le hors-ligne reste facultatif. Le QR code et les icônes sont des fichiers du projet, sans service externe appelé par le jeu.
+- **HTML, CSS et JavaScript natifs**, sans dépendance ajoutée : ils conviennent au niveau du projet et à l’hébergement statique sur GitHub Pages. HTML structure la page, CSS son apparence et JavaScript ses interactions.
+- **Un moteur séparé de l’affichage** : `jeu.js` applique les règles et conserve la partie. L’interface et l’API passent par les mêmes actions, avec le même secret et le même historique. Les règles peuvent ainsi être vérifiées sans cliquer dans la page.
+
+Décisions prises par l’étudiant :
+
+- **Des adaptations guidées par les essais de l’étudiant.** Les essais au clavier ont fait apparaître deux difficultés : il fallait inverser le sens des flèches après la dernière couleur, et revenir à la proposition demandait de nombreux déplacements. L’étudiant a validé un parcours des couleurs en boucle et l’ajout d’un lien de retour. Codex a réalisé ces adaptations. Le retour automatique vers le premier emplacement a ensuite été réservé au clavier pour éviter qu’une liste s’ouvre involontairement sur Safari après un toucher sur un bouton.
 
 ## Utiliser l’API commune 0.2
 
-Ouvrir le [mode test public](https://davaub.github.io/Mastermind/?test=1), ou le [mode test local](http://127.0.0.1:8000/?test=1) après lancement. La partie attend alors son démarrage. Sans `test=1`, le jeu démarre normalement et `window.codeSecretTest` n’est pas exposé.
+Ouvrir le [mode test public](https://davaub.github.io/Mastermind/?test=1), ou le [mode test local](http://127.0.0.1:8000/?test=1) après lancement. La partie attend son démarrage. Sans `test=1`, le jeu démarre normalement et `window.codeSecretTest` n’est pas révélé.
 
-La console JavaScript du navigateur (Crl+Maj+K), permet d’envoyer des instructions à la page :
+Dans Firefox sur Windows, **Ctrl+Maj+K** ouvre la console JavaScript, qui permet d’envoyer des instructions à la page :
 
 ```js
 const api = window.codeSecretTest;
@@ -88,95 +83,43 @@ await api.submitGuess(['rouge', 'rouge', 'rouge', 'rouge']);
 api.getState();
 ```
 
-Cet exemple a donné un essai, **2 bien placées et 0 mal placée**, dans l’API et à l’écran.
-`await` attend la fin d’une action ;
-`getConfig()` lit les règles fixes ;
-`getState()` lit la partie ;
-`startGame()` sans secret lance un tirage aléatoire.
-Le secret imposé sert aux tests et n’est pas renvoyé dans les résultats. Les états `not-started`, `playing`, `won` et `lost` signifient respectivement « à démarrer », « en cours », « gagnée » et « perdue ».
+Cet exemple a donné **un essai, 2 bien placées et 0 mal placée**, dans l’API et à l’écran. `await` attend la fin d’une action.
 
-Un refus de proposition renseigne `lastError` sans consommer d’essai. Un démarrage invalide signale une erreur et conserve la partie, l’erreur précédente et l’affichage. Les formats et codes détaillés sont définis dans le contrat officiel cité plus bas.
+- `getConfig()` lit les règles fixes.
+- `getState()` lit l’état de la partie.
+- `startGame()` démarre ou recommence une partie ; sans secret imposé, il effectue un tirage aléatoire.
+- `submitGuess()` envoie une proposition à la même partie que l’interface.
 
-## Vérifications et preuves
+Le secret imposé sert aux tests et n’est pas renvoyé dans les résultats.
 
-Les résultats ci-dessous distinguent les tests de Codex des retours de l’étudiant. Les identifiants courts comme `e0a9b55` permettent de retrouver une version dans Git. Les fichiers de logique `jeu.js`, `interface.js`, `api-test.js` et leurs deux fichiers de tests sont inchangés depuis cette version. L’ajout local de l’installation modifie la page, ses styles et le serveur de prévisualisation, avec des fichiers supplémentaires. La référence des essais publics du 21 novembre reste `fe19d1e`. Dans les tableaux, « 2/0 » signifie deux couleurs bien placées et aucune mal placée.
+Les états `not-started`, `playing`, `won` et `lost` signifient « à démarrer », « en cours », « gagnée » et « perdue ». Un refus de proposition renseigne `lastError` sans consommer d’essai. Un démarrage invalide signale une erreur et conserve la partie, l’erreur précédente et l’affichage. Les formats détaillés figurent dans le [contrat officiel 0.2](<doc/API commune de test — Code secret en couleurs.pdf>).
 
-### Installation sur iPhone : icône et lancement confirmés le 8 décembre 2026
+## Vérifications des règles et de l’API
 
-**Conditions connues :** iPhone 16, Safari, ajout après publication depuis le site public. **Attendu :** l’icône aux quatre pastilles sur fond vert. **Observé selon l’étudiant :** un aperçu ou une autre icône est utilisé. **Statut : échec signalé pour l’icône ; cause non déterminée.** La version d’iOS et l’apparence exacte de l’icône restent à préciser.
+Les versions connues sont indiquées avec les résultats des essais. Les références comme `fe19d1e` permettent de retrouver dans l’historique Git les fichiers utilisés à ce moment-là.
 
-Sur la version publiée correspondant aux fichiers de `ec34c10`, Codex a vérifié le 8 décembre que la page déclare bien une `apple-touch-icon`. Le PNG dédié se charge avec une réponse HTTP 200, le type `image/png`, une taille de 180 × 180 pixels et des pixels entièrement opaques. Les trois icônes PNG et le manifeste publics correspondent aux fichiers locaux. **Ces contrôles ont réussi, mais ne reproduisent pas l’ajout à l’écran d’accueil sur iPhone.**
+### Contrôles de Codex
 
-**Nouvel essai et résultat :** l’étudiant a ouvert directement le PNG dans Safari et confirmé qu’il montrait les quatre pastilles sur fond vert. Il a ensuite suivi le lien public `?verification=20261208#installer`, puis le parcours « Partager → Sur l’écran d’accueil ». Il a alors confirmé que l’icône correcte apparaissait sur l’iPhone. **Statut de ce nouvel essai : réussi selon le retour de l’étudiant pour l’affichage de l’icône.**
-
-**Essai depuis l’écran d’accueil :** l’étudiant a ensuite confirmé avoir réalisé les trois étapes proposées sur son **iPhone 16 avec Safari**, à partir de la version publique `ec34c10` : ajouter le jeu, l’ouvrir depuis son icône, puis essayer une proposition incomplète, une proposition complète et « Nouvelle partie ».
-
-| Comportement vérifié | Résultat attendu |
-| --- | --- |
-| Ouvrir le jeu depuis l’icône de l’écran d’accueil. | Le jeu se lance et ses commandes sont utilisables. |
-| Valider une proposition incomplète, puis une complète. | La première est refusée sans essai consommé ; la seconde ajoute un essai avec la proposition et ses indices. |
-| Utiliser « Nouvelle partie ». | Les choix, le compteur et l’historique sont réinitialisés ; le joueur peut recommencer. |
-
-**Résultat observé et statut :** l’étudiant confirme que les trois étapes ont fonctionné comme prévu depuis l’icône. **Réussi selon son retour pour ce parcours.** Aucun changement du code ou des images n’a été nécessaire. La conservation d’une ancienne image par Safari reste une hypothèse, pas une cause démontrée.
-
-**Limites :** les versions d’iOS et de Safari ne sont pas connues. Cet essai ne confirme pas le scan du QR code par l’appareil photo, le fonctionnement hors ligne ou les fins de partie au dixième essai dans l’application installée. Il porte uniquement sur l’iPhone ; l’essai Windows distinct figure ci-dessous. Aucun nouveau test du jeu n’a été exécuté par Codex lors de la consignation de ce retour.
-
-### Installation sur Windows avec Edge — 8 décembre 2026
-
-L’étudiant a réalisé les **sept étapes du parcours d’installation sur son ordinateur Windows avec Microsoft Edge**, depuis le site public, version de référence `ec34c10`. L’objectif était de vérifier l’installation, le nom et l’icône, puis de jouer après un lancement depuis Windows.
-
-| Comportement vérifié | Résultat attendu |
-| --- | --- |
-| Ouvrir le site, lancer l’installation et vérifier l’identité du jeu. | Le jeu est accessible ; l’installation propose le nom « Code secret » et les quatre pastilles sur fond vert. |
-| Fermer la fenêtre installée, puis rechercher et ouvrir Code secret dans Démarrer. | Le jeu se lance dans une fenêtre dédiée et ses commandes sont utilisables. |
-| Valider trois couleurs, puis compléter et valider les quatre emplacements. | La proposition incomplète est refusée avec une explication, sans essai ni historique ajouté ; la proposition complète ajoute un essai avec ses indices. |
-| Utiliser « Nouvelle partie ». | Les choix et l’historique sont effacés, le compteur revient à zéro et une nouvelle proposition est possible. |
-
-**Résultat observé et statut :** l’étudiant confirme que les sept étapes ont fonctionné comme prévu, avec le nom et l’icône corrects et un lancement réussi depuis le menu Démarrer. **Réussi selon son retour pour ce parcours.**
-
-**Limites :** la version de Windows (10 ou 11) et celle d’Edge n’ont pas été précisées. Cet essai ne vérifie pas l’installation avec les autres navigateurs ni les fins de partie au dixième essai depuis l’application Windows. Aucun nouveau test du jeu n’a été exécuté par Codex lors de la consignation de ce retour.
-
-### Préparation de l’installation — 25 novembre 2026
-
-**Version :** fichiers locaux modifiés à partir de `1881dff`, avant sauvegarde et publication. **Environnement :** Windows, Node.js 24.22.3 et Edge 158.0.4370.33 sans interface visible, avec un profil de test séparé.
-
-Le site public a répondu HTTP 200 mais ne liait encore ni manifeste ni icône dédiée. Les ajouts locaux ont ensuite fait l’objet de **14 contrôles dans Edge**, tous réussis. Les **47 tests automatiques du moteur et de l’API ont aussi été relancés et ont réussi, sans échec**.
-
-| Contrôle | Attendu | Observé et statut |
-| --- | --- | --- |
-| Manifeste, icônes et chemins de lancement. | Nom et dimensions corrects, ouverture en mode application, chemins compatibles avec `/Mastermind/`. | Manifeste lu sans erreur et aucun obstacle à l’installation signalé par Edge en local. Icônes PNG de 192, 512 et 180 pixels vérifiées. **Réussi pour ces contrôles techniques.** |
-| Invitation d’installation et guide. | Confirmation, annulation ou erreur expliquées ; le guide et la partie restent utilisables. | Les événements simulés ont donné les messages attendus sans modifier la partie. Guide ouvert par le lien et par `#installer`, également consultable sans JavaScript. **Réussi ; aucune installation système effectuée.** |
-| Affichage et clavier. | Guide lisible sans débordement horizontal ; flèches et lien de retour conservés. | Contrôles réussis à 320, 390 et 1280 pixels ; captures du guide examinées. **Réussi sur ordinateur, pas sur téléphone réel à cette étape.** |
-| QR code. | Ouvrir l’adresse publique avec `#installer`. | Décodage correct du PNG à trois tailles et du QR affiché dans les captures à 390 et 1280 pixels. **Réussi par décodage logiciel ; appareil photo du téléphone non essayé.** |
-| Jeu, API et serveur local. | Refus sans essai, proposition valide cohérente avec l’API, nouveaux fichiers servis et fichiers privés refusés. | Trois couleurs refusées ; quatre rouges contre rouge, rouge, bleu, vert donnent 2 bien placées et 0 mal placée au premier essai. Les treize fichiers publics et la page racine se chargent ; les fichiers privés restent inaccessibles. **Réussi.** |
-| Installation réelle sur les appareils. | Scanner, installer, retrouver le nom et l’icône puis jouer depuis l’application. | **Non effectué au 25 novembre.** Les parcours iPhone et Windows avec Edge ont ensuite été confirmés le 8 décembre, avec les limites décrites ci-dessus. Le scan réel du QR code et l’installation Android restent non vérifiés. |
-
-**Bilan des essais d’installation :** le lancement depuis l’écran d’accueil sur iPhone et depuis Démarrer sur Windows avec Edge, ainsi que les actions principales, sont confirmés par l’étudiant. Le scan du QR code avec l’appareil photo, l’installation Android et les autres navigateurs sur ordinateur restent non vérifiés. Ces limites ne sont pas des échecs constatés.
-
-### Tests automatiques et contrôles de Codex
-
-Le **17 novembre 2026**, sous Windows avec Node.js 24.22.3, les **47 tests automatiques ont réussi sans échec** : 29 pour le moteur et 18 pour l’API. Pour les relancer depuis la racine du projet, avec Node.js accessible :
+Le **17 novembre 2026**, sous Windows avec Node.js 24.22.3, les **47 tests automatiques ont réussi sans échec** : 29 pour le moteur et 18 pour l’API. Ils ont été relancés avec succès le 25 novembre après l’ajout de l’installation. Pour les relancer, depuis la racine du projet avec Node.js accessible :
 
 ```text
 node --test --test-reporter=spec jeu.test.mjs api-test.test.mjs
 ```
 
-Les cas détaillés, leurs données et leurs résultats attendus restent dans [jeu.test.mjs](jeu.test.mjs) et [api-test.test.mjs](api-test.test.mjs).
+Les données et résultats attendus restent dans [jeu.test.mjs](jeu.test.mjs) et [api-test.test.mjs](api-test.test.mjs).
 
-| Comportement vérifié | Attendu | Observé |
+| Comportement vérifié | Attendu | Observé et statut |
 | --- | --- | --- |
 | Proposition incomplète ou interdite, avant/après un essai valide. | Refus sans modifier compteur, historique ou indices. | Données conservées. **Réussi.** |
-| Proposition valide et couleurs répétées. | Un essai ajouté ; quatre rouges contre rouge, rouge, bleu, vert donnent 2/0. | Compteur, historique et indices conformes. **Réussi.** |
-| Victoire au dixième essai, défaite à dix essais et proposition après la fin. | Victoire prioritaire au dixième ; défaite après dix erreurs ; partie ensuite inchangée. | États et historiques attendus. **Réussi.** |
+| Proposition valide et couleurs répétées. | Un essai ajouté ; quatre rouges contre rouge, rouge, bleu, vert donnent 2 bien placées et 0 mal placée. | Compteur, historique et indices conformes. **Réussi.** |
+| Victoire au dixième essai, défaite à dix essais et proposition après la fin. | Victoire au dixième ; défaite après dix erreurs ; partie ensuite inchangée. | États et historiques attendus. **Réussi.** |
 | Nouvelle partie en cours de jeu, après victoire ou défaite. | Nouveau tirage, remise à zéro et possibilité de rejouer. | Réinitialisation et essai suivant conformes. **Réussi.** |
-| Contrat API, dont les neuf exemples officiels T01 à T09. | Bons indices, états et codes de refus ; priorité des erreurs respectée. | Résultats attendus obtenus. **Réussi.** |
-| Démarrage invalide et protection des données. | Refus sans changement ; modifier une entrée ou une réponse ne réécrit pas la partie ; aucun secret dans l’état renvoyé. | Conservation et indépendance des données constatées. **Réussi.** |
+| Contrat API, dont les neuf exemples officiels T01 à T09. | Bons indices, états et codes de refus, dans l’ordre de priorité prévu. | Résultats attendus obtenus. **Réussi.** |
+| Démarrage invalide et protection des données. | Refus sans changement ; modifier une entrée ou une réponse ne réécrit pas la partie ; aucun secret renvoyé dans l’état. | Conservation et indépendance constatées. **Réussi.** |
 
-**17 contrôles locaux dans le navigateur intégré de Codex ont aussi réussi**, avec les fichiers chargés sous `/Mastermind/`. Ils comparaient l’API et l’écran : neuf exemples officiels, compteur, historique, indices, fins de partie, refus, redémarrages et actions des boutons. Le rechargement rétablissait l’attente en mode test ; l’API était absente sans `test=1`, notamment avec `test=0`. Aucun avertissement ou message d’erreur du jeu n’a été relevé pendant ces parcours.
+**17 contrôles locaux dans le navigateur intégré de Codex ont aussi réussi le 17 novembre**, sous le chemin `/Mastermind/`. Ils comparaient l’API et l’écran : exemples officiels, compteur, historique, indices, refus, fins de partie, redémarrages et boutons. Le rechargement rétablissait l’attente en mode test ; l’API était absente sans `test=1`, notamment avec `test=0`. Aucun message d’erreur ou d’avertissement du jeu n’a été relevé.
 
-Pour les versions précédentes, **27 tests avaient réussi sur `c43d997` le 12 novembre** avec Node.js 24.22.1, puis **29 pendant la préparation du mode test le 17 novembre**. Les premiers essais dans le navigateur, sur `v0.1.0`, couvraient déjà la victoire au dixième essai et la défaite. Les affichages simulés à 320 et 390 pixels de large ne nécessitaient pas de défilement horizontal ; les commandes mesuraient 44 pixels de haut. La boucle des flèches et le lien de retour ont ensuite été contrôlés ; ce lien mesurait 48 pixels de haut. Une simulation sur ordinateur ne remplace pas un essai sur téléphone.
-
-Le **21 novembre**, les cinq fichiers du jeu publié ont répondu HTTP 200, avec le type attendu et un contenu identique à `cdb1b49`. Codex n’a pas pu exécuter le parcours Firefox public, son outil ayant bloqué ce contrôle. Les essais fonctionnels publics ci-dessous ont été réalisés par l’étudiant.
+Le 21 novembre, les cinq fichiers publics correspondaient à `cdb1b49`. L’outil de Codex avait bloqué le parcours Firefox public ; les essais fonctionnels de cette étape sont donc ceux de l’étudiant ci-dessous. Des contrôles publics dans Edge ont ensuite réussi le 25 novembre, comme décrit dans la partie installation.
 
 ### Essais réalisés par l’étudiant
 
@@ -186,7 +129,7 @@ Ces essais servent à vérifier le jeu dans des conditions réelles, en complém
 
 Sur `v0.1.0` avec le correctif de lancement, l’étudiant a confirmé quatre points : ouvrir le jeu, obtenir un refus expliqué avec seulement trois couleurs sans consommer d’essai, enregistrer une proposition complète avec ses indices, puis remettre la partie à zéro. Il a trouvé les informations claires. Le navigateur et la méthode exacte de lancement ne sont pas connus pour ce premier parcours.
 
-Le parcours clavier, sur `641a89c`, vérifiait ensuite le passage entre les commandes avec Tabulation, le choix des couleurs avec les flèches, la validation avec Entrée et la nouvelle partie. L’étudiant a confirmé leur fonctionnement, mais signalé deux gênes : Tabulation finissait par quitter le jeu, et les flèches s’arrêtaient à la dernière couleur. Ces observations ont conduit au lien de retour et au parcours des couleurs en boucle, expliqués dans les choix de conception.
+Le parcours clavier, sur `641a89c`, vérifiait ensuite le passage entre les commandes avec **Tab**, le choix des couleurs avec les flèches, la validation avec **Entrée** et la nouvelle partie. L’étudiant a confirmé leur fonctionnement, mais signalé deux gênes : **Tab** finissait par quitter le jeu, et les flèches s’arrêtaient à la dernière couleur. Ces observations ont conduit au lien de retour et au parcours des couleurs en boucle, expliqués dans les choix de conception.
 
 **Bilan :** les actions principales ont fonctionné ; les deux remarques ont donné lieu à des adaptations. Ce retour initial ne constitue pas à lui seul une vérification de ces adaptations.
 
@@ -194,7 +137,7 @@ Le parcours clavier, sur `641a89c`, vérifiait ensuite le passage entre les comm
 
 Les essais ont eu lieu sur **Windows avec Firefox**, à `http://127.0.0.1:8000/?test=1`. L’objectif était de vérifier que les instructions envoyées à l’API et les actions effectuées avec les boutons concernent bien la même partie.
 
-Le 17 novembre, l’étudiant a confirmé les **huit étapes de découverte de l’API**, depuis l’ouverture du mode test et de la console jusqu’à la nouvelle partie. La configuration devait indiquer quatre couleurs, dix essais et les répétitions autorisées. Avec le secret imposé rouge, rouge, bleu, vert, proposer quatre rouges devait donner deux bien placées et aucune mal placée au premier essai. Une proposition de trois couleurs devait ensuite être refusée sans ajouter d’essai ; le secret exact devait donner la victoire au deuxième. Tous ces résultats ont été confirmés, ainsi que la remise à zéro par « Nouvelle partie ». L’essai concernait les fichiers locaux intégrant l’API, à partir de `f8600ed`, avant leur sauvegarde.
+Le 17 novembre, l’étudiant a confirmé les **huit étapes de découverte de l’API**, depuis l’ouverture du mode test et de la console jusqu’à la nouvelle partie. La configuration devait indiquer quatre couleurs, dix essais et les répétitions autorisées. Avec le secret imposé rouge, rouge, bleu, vert, proposer quatre rouges devait donner deux bien placées et aucune mal placée au premier essai. Une proposition de trois couleurs devait ensuite être refusée sans ajouter d’essai ; le secret exact devait donner la victoire au deuxième. Tous ces résultats ont été confirmés, ainsi que la remise à zéro par **« Nouvelle partie »**. L’essai concernait les fichiers locaux intégrant l’API, à partir de `f8600ed`, avant leur sauvegarde.
 
 Le 21 novembre, un parcours complémentaire de **cinq étapes**, sur `e0a9b55`, utilisait les listes et les boutons après un démarrage par l’API avec le même secret :
 
@@ -216,7 +159,7 @@ Sur le **site public**, référence `fe19d1e`, les cinq étapes portaient sur l�
 - Consulter les propositions précédentes et leurs indices sans perdre les résultats déjà obtenus.
 - Lancer une nouvelle partie : les choix et l’historique devaient être effacés et le compteur remis à zéro, avec la possibilité de rejouer.
 
-Le parcours vérifiait également qu’un toucher sur « Valider la proposition » ou « Nouvelle partie » n’ouvrait plus involontairement une liste de couleurs, après le problème rencontré lors des premiers essais sur Safari.
+Le parcours vérifiait également qu’un toucher sur **« Valider la proposition »** ou **« Nouvelle partie »** n’ouvrait plus involontairement une liste de couleurs, après le problème rencontré lors des premiers essais sur Safari.
 
 **Résultat observé : les cinq étapes ont réussi sans difficulté selon l’étudiant.** Cet essai concernait l’interface tactile ; il ne comprenait ni appels directs à l’API, ni victoire au dixième essai, ni défaite après dix essais sur téléphone.
 
@@ -230,7 +173,7 @@ Sur **Windows avec Firefox**, référence `fe19d1e`, le parcours de **sept étap
 4. Proposer rouge, bleu, rouge, vert devait donner **deux bien placées et deux mal placées**, un essai et une entrée d’historique, dans l’API comme à l’écran.
 5. Proposer trois couleurs devait donner `invalid-length`, qui signale un mauvais nombre de couleurs, avec une explication et sans changer le compteur, l’historique ou les indices précédents.
 6. Proposer le secret exact devait donner la victoire au deuxième essai et désactiver la validation. Envoyer ensuite `null` devait donner `game-finished`, qui signale une partie terminée, sans modifier la victoire ni les deux essais.
-7. Cliquer sur « Nouvelle partie », puis valider quatre couleurs à l’écran devait être visible dans l’API : d’abord une partie remise à zéro, puis un essai avec les mêmes couleurs et indices qu’à l’écran.
+7. Cliquer sur **« Nouvelle partie »**, puis valider quatre couleurs à l’écran devait être visible dans l’API : d’abord une partie remise à zéro, puis un essai avec les mêmes couleurs et indices qu’à l’écran.
 
 **Résultat observé : les sept étapes ont réussi selon l’étudiant, sans différence constatée.** Ce parcours a été complété par les scénarios de fin de partie ci-dessous.
 
@@ -240,13 +183,13 @@ L’étudiant a réalisé les **huit étapes complémentaires** sur Windows avec
 
 **Victoire au dernier essai.** Neuf propositions de quatre bleus devaient laisser la partie en cours, avec neuf essais et neuf résultats à zéro bien placée et zéro mal placée. Une proposition d’un seul rouge devait être refusée avec `invalid-length`, sans consommer le dernier essai. Proposer ensuite quatre rouges devait donner la victoire au dixième essai, avec dix propositions conservées et la validation désactivée.
 
-**Défaite et nouvelle partie.** Après redémarrage avec le même secret, dix propositions de quatre bleus devaient donner une défaite et dix résultats à zéro bien placée et zéro mal placée. Proposer ensuite le bon code devait donner `game-finished`, sans changer la défaite ni les dix essais. Enfin, « Nouvelle partie » devait rétablir une partie en cours, zéro essai, un historique vide et aucune erreur.
+**Défaite et nouvelle partie.** Après redémarrage avec le même secret, dix propositions de quatre bleus devaient donner une défaite et dix résultats à zéro bien placée et zéro mal placée. Proposer ensuite le bon code devait donner `game-finished`, sans changer la défaite ni les dix essais. Enfin, **« Nouvelle partie »** devait rétablir une partie en cours, zéro essai, un historique vide et aucune erreur.
 
 **Résultat observé : les huit étapes ont réussi selon l’étudiant, sans différence constatée dans l’API ou à l’écran.** Ces scénarios n’ont pas été rejoués sur iPhone.
 
 #### Lien de retour après une victoire — 17 novembre
 
-Sur le site public, depuis un ordinateur avec Firefox, l’étudiant a utilisé Tabulation pour atteindre « Revenir à la proposition » après une victoire. Le résultat attendu était de rejoindre le bouton « Nouvelle partie », puis de pouvoir recommencer.
+Sur le site public, depuis un ordinateur avec Firefox, l’étudiant a utilisé **Tab** pour atteindre **« Revenir à la proposition »** après une victoire. Le résultat attendu était de rejoindre le bouton **« Nouvelle partie »**, puis de pouvoir recommencer.
 
 **Résultat observé : réussi selon l’étudiant.** Le lien l’a conduit à ce bouton et il a pu commencer une nouvelle partie. Le système de l’ordinateur et la version exacte du jeu n’ont pas été précisés.
 
@@ -260,17 +203,70 @@ Le 21 novembre, `.node-local` désignait à nouveau un chemin devenu absent apr�
 
 **Ouverture involontaire d’une liste sur Safari.** Sur iPhone 16 avec Safari, toucher « Valider la proposition » ou « Nouvelle partie » ouvrait une liste de couleurs sur `6f39809`. Le retour systématique vers le premier emplacement a été retenu comme cause probable, sans reproduction du menu iOS par Codex. Le correctif `a299db8` réserve ce retour au clavier. Les contrôles sur ordinateur ont confirmé le maintien sur le bouton après un clic et le retour au clavier ; l’étudiant a ensuite confirmé la résolution sur iPhone, sur `c43d997`. **Réussi selon son retour**, puis recontrôlé dans le parcours tactile du 21 novembre.
 
-Le [README complet avant cette synthèse, conservé dans Git sur `8187893`](https://github.com/Davaub/Mastermind/blob/81878935cfa76441bf6d361ce94f4a1b0ec98716/README.md) garde les anciens parcours détaillés, les mesures et les repères de versions. Ce lien vise une version fixe : les détails restent consultables même après la présente révision.
+### Retrouver les détails des étapes antérieures
 
-### Limites et vérifications restantes
+Les anciens contrôles de J1 et les étapes intermédiaires restent dans le [README sauvegardé sur `576f9a7`](https://github.com/Davaub/Mastermind/blob/576f9a75c693daad7f2c39963e2ef35f0b1b09dc/README.md). Il conserve notamment les 27 tests du 12 novembre sur `c43d997`, puis les 29 tests de préparation du mode test, et les mesures d’affichage. La synthèse actuelle garde les résultats essentiels ; les essais de l’étudiant ci-dessus restent détaillés.
 
-Les résultats valent pour les scénarios et environnements décrits. Ils ne constituent ni une garantie d’absence de défaut, ni un examen complet de l’accessibilité. Les autres téléphones et les lecteurs d’écran n’ont pas été essayés. L’ouverture des menus natifs n’a pas pu être confirmée avec l’outil de Codex. Les tests du tirage vérifient les couleurs possibles et les réinitialisations, sans étude statistique du hasard.
+## Installation facultative et QR code
 
-**Consigne précisée par le professeur, selon le retour de l’étudiant du 21 novembre 2026 :** un camarade doit tester Code secret afin de recueillir ses remarques et d’améliorer le jeu. Cette précision remplace, pour ce projet, la formulation du sujet PDF sur l’essai du jeu d’un camarade.
+Une **PWA** est une application Web que les navigateurs compatibles peuvent ajouter à l’écran d’accueil ou aux applications de l’ordinateur. Code secret utilise l’icône aux quatre pastilles sur fond vert, validée par l’étudiant. Le lien **« Installer le jeu sur mon appareil »** ouvre un guide dans le jeu ; un bouton apparaît si le navigateur fournit une invitation d’installation.
 
-**Non effectué :** essai de Code secret par un camarade, prévu plus tard. Il faudra noter la date, la version du jeu, l’appareil, le navigateur, les actions essayées et les remarques recueillies. Le README présentera ensuite les améliorations retenues ou les raisons de conserver certains comportements. Aucun résultat ni changement à la suite de cet essai n’est encore à annoncer.
+Sur iPhone, le guide indique **Safari → Partager → Sur l’écran d’accueil → Ajouter**, avec « Ouvrir comme app web » activé si l’option apparaît. Sur Android ou ordinateur, utiliser la commande d’installation de Chrome ou Edge ; Safari récent sur Mac propose « Ajouter au Dock ».
 
-## Reprendre le projet et préparer J2
+Le [QR code en PNG](images/qr-code.png) et sa [version SVG pour l’impression](images/qr-code.svg) pointent vers [le jeu public et son guide](https://davaub.github.io/Mastermind/#installer). Une connexion Internet reste nécessaire pour ouvrir le jeu ; une nouvelle ouverture ou un rechargement ne conserve pas la partie précédente.
+
+### Vérifications techniques de l’installation — 25 novembre
+
+Sous Windows, Node.js 24.22.3 et Edge 158.0.4370.33 sans interface visible, les **14 contrôles locaux ont réussi**. Le manifeste était lu sans erreur, avec les icônes PNG de 192, 512 et 180 pixels et les chemins relatifs sous `/Mastermind/`. Les invitations acceptées, annulées ou en erreur ont été simulées : les messages attendus apparaissaient sans modifier la partie. Ces simulations n’installaient aucune application sur le système.
+
+Le guide s’ouvrait par son lien et `#installer`, restait consultable sans JavaScript et ne débordait pas horizontalement à 320, 390 et 1280 pixels ; les captures ont été examinées. La boucle des flèches et le lien de retour fonctionnaient. Le QR a été décodé à trois tailles, puis dans les captures à 390 et 1280 pixels. Les fichiers privés restaient refusés par le serveur local.
+
+**Publication `ec34c10` :** les treize fichiers publics ont répondu HTTP 200 avec des contenus identiques à la version Git ; le QR public a été décodé. **Cinq groupes de contrôles publics dans Edge ont réussi** : chargement, guide, manifeste, correspondance API/écran, puis victoire, refus après la fin et nouvelle partie.
+
+### Installation sur iPhone — 8 décembre
+
+**Résultat actuel : réussi selon l’étudiant** sur iPhone 16 avec Safari, version publique `ec34c10`. L’icône est correcte et le jeu fonctionne depuis l’écran d’accueil pour le parcours suivant :
+
+| Comportement vérifié | Résultat attendu |
+| --- | --- |
+| Ouvrir le jeu depuis l’icône. | Le jeu se lance et ses commandes sont utilisables. |
+| Valider une proposition incomplète, puis une complète. | La première est refusée sans essai consommé ; la seconde ajoute un essai avec la proposition et ses indices. |
+| Utiliser « Nouvelle partie ». | Les choix, le compteur et l’historique sont réinitialisés ; le joueur peut recommencer. |
+
+L’étudiant a confirmé les trois étapes comme conformes aux résultats attendus.
+
+**Constat initial :** lors du premier ajout depuis Safari après publication, une autre image était utilisée. Cet essai avait échoué pour l’icône. Codex a vérifié que le PNG déclaré pour iPhone répondait HTTP 200 en `image/png`, mesurait 180 × 180 pixels et était entièrement opaque. Les trois icônes et le manifeste publics correspondaient aux fichiers locaux.
+
+**Nouvel essai :** l’étudiant a ouvert directement le PNG et reconnu les quatre pastilles. Il a ensuite utilisé le lien public `?verification=20261208#installer`, puis « Partager → Sur l’écran d’accueil ». L’icône correcte est apparue ; il a ensuite confirmé l’ajout, le lancement et les actions du tableau. Aucun code ni image n’a changé entre ces essais. Une ancienne image conservée par Safari reste une hypothèse ; la cause n’est pas établie.
+
+Les versions d’iOS et Safari sont inconnues. Cet essai ne confirme ni le scan avec l’appareil photo, ni les fins au dixième essai dans l’application installée. Codex n’a pas rejoué le parcours sur téléphone.
+
+### Installation sur Windows avec Edge — 8 décembre 2026
+
+L’étudiant a réalisé les **sept étapes du parcours d’installation sur son ordinateur Windows avec Microsoft Edge**, depuis le site public, version de référence `ec34c10`. L’objectif était de vérifier l’installation, le nom et l’icône, puis de jouer après un lancement depuis Windows.
+
+| Comportement vérifié | Résultat attendu |
+| --- | --- |
+| Ouvrir le site, lancer l’installation et vérifier l’identité du jeu. | Le jeu est accessible ; l’installation propose le nom « Code secret » et les quatre pastilles sur fond vert. |
+| Fermer la fenêtre installée, puis rechercher et ouvrir Code secret dans Démarrer. | Le jeu se lance dans une fenêtre dédiée et ses commandes sont utilisables. |
+| Valider trois couleurs, puis compléter et valider les quatre emplacements. | La proposition incomplète est refusée avec une explication, sans essai ni historique ajouté ; la proposition complète ajoute un essai avec ses indices. |
+| Utiliser « Nouvelle partie ». | Les choix et l’historique sont effacés, le compteur revient à zéro et une nouvelle proposition est possible. |
+
+**Résultat observé et statut :** l’étudiant confirme que les sept étapes ont fonctionné comme prévu, avec le nom et l’icône corrects et un lancement réussi depuis le menu Démarrer. **Réussi selon son retour pour ce parcours.**
+
+**Limites :** la version de Windows (10 ou 11) et celle d’Edge n’ont pas été précisées. Cet essai ne vérifie pas l’installation avec les autres navigateurs ni les fins de partie au dixième essai depuis l’application Windows. Aucun nouveau test du jeu n’a été exécuté par Codex lors de la consignation de ce retour.
+
+## Limites et travail restant
+
+Les résultats valent pour les scénarios et environnements décrits. Ils ne garantissent pas l’absence de tout défaut. Les lecteurs d’écran, les autres téléphones et l’installation avec d’autres navigateurs sur ordinateur n’ont pas été essayés. L’ouverture des menus natifs n’a pas été confirmée avec l’outil de Codex. Les tests du tirage vérifient les couleurs possibles et les réinitialisations, sans étude statistique du hasard.
+
+Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service worker ») n’est ajouté : l’installation utilise le manifeste et `installation.js`, qui ne lit ni ne modifie la partie. Les icônes et le QR sont des fichiers du projet, sans service externe appelé par le jeu. Le scan du QR avec l’appareil photo et l’installation Android restent non vérifiés ; ce ne sont pas des échecs constatés.
+
+**Essai par un camarade : non effectué.** Selon la clarification du professeur transmise par l’étudiant le 21 novembre, un camarade doit tester **Code secret** pour recueillir ses remarques. Cette précision remplace la formulation du sujet PDF sur l’essai du jeu d’un camarade. Noter la date, la version, l’appareil, le navigateur, les actions essayées et les remarques ; expliquer ensuite les améliorations retenues ou les raisons de conserver un comportement.
+
+## Essai du jeu par un camarade — à compléter
+
+## Reprendre le projet et remettre J2
 
 | Fichier | Rôle |
 | --- | --- |
@@ -282,20 +278,18 @@ Les résultats valent pour les scénarios et environnements décrits. Ils ne con
 | `serveur.mjs`, `lancer-jeu.cmd` | Prévisualisation locale ; seuls les fichiers du jeu sont servis. |
 | `AGENTS.md`, `doc/`, `.gitignore` | Consignes, sources et exclusions des fichiers privés ou propres à la machine. |
 
-La méthode reste **Cadrer → Confier → Examiner → Vérifier → Documenter**. Lire les consignes et les sources avant de modifier. L’étudiant garde les décisions importantes ; Codex prépare les changements et les vérifications possibles, puis distingue ses résultats des essais de l’étudiant.
+Le travail suit **Cadrer → Confier → Examiner → Vérifier → Documenter** et se poursuit dans `main`, qui fournit le site public. Aucun commit, tag, envoi ou publication sans accord de l’étudiant. Le [tag `jalon-1`](https://github.com/Davaub/Mastermind/tree/jalon-1) conserve J1 ; son document Word a été préparé, mais le dépôt sur Cyberlearn n’est pas confirmé ici.
 
-Le travail se poursuit directement dans `main`, qui fournit aussi le site public. L’ancienne branche `codex/jalon-2` a été supprimée le 21 novembre après vérification de son intégration. Le [tag `jalon-1`](https://github.com/Davaub/Mastermind/tree/jalon-1) conserve la version de J1 et reste inchangé. Aucun commit, tag, envoi ou publication ne doit être effectué sans accord de l’étudiant.
+**J2 : 18 décembre 2026 au soir**, à l’heure indiquée sur Cyberlearn. Les deux activités personnelles restantes sont :
 
-**J1 : échéance du 20 novembre 2026 au soir.** Le repère `jalon-1` et le document `jalon1_aubert.docx` ont été préparés. Le dépôt effectif sur Cyberlearn n’est pas confirmé ici ; aucune vidéo n’était demandée pour J1.
+1. Faire tester le jeu par un camarade et recueillir ses remarques avec la fiche préparée.
+2. Enregistrer une capsule individuelle de **4 à 5 minutes**, écran et voix : montrer le jeu et une règle vérifiée, expliquer un test et une correction, justifier une décision avec Codex et une limite réelle.
 
-**J2 : échéance du 18 décembre 2026 au soir.** Le jeu, l’API et les essais décrits sont réalisés. Il reste à :
+Après le retour du camarade, examiner les remarques avec Codex, décider des modifications, les vérifier et compléter le README. Avec l’accord de l’étudiant, sauvegarder, publier et créer le **tag `final`**, encore absent, sur la version réellement retenue. Vérifier aussi que la vidéo correspond à cette version.
 
-1. Faire tester Code secret par un camarade au moment choisi, puis consigner ses remarques et les suites données pour améliorer le jeu.
-2. Relire la documentation et vérifier les éventuelles modifications suivantes.
-3. Après validation, créer le tag `final` et vérifier la version publiée correspondante.
-4. Préparer `jalon2_aubert.docx` avec les liens et le tag, puis une capsule personnelle de 4 à 5 minutes montrant le jeu, un test ou une correction et un choix expliqué. Les remettre sur Cyberlearn ; garder la vidéo et les conversations hors du dépôt public.
+Le document préparatoire **`jalon2_aubert.docx`**, conservé hors du dépôt public, contient les deux liens et indique que `final` reste à créer. Il sera finalisé après cette étape. L’étudiant déposera ensuite le Word et, séparément, la vidéo sur **Cyberlearn** ; la vidéo et les conversations restent hors de GitHub public.
 
-L’heure exacte de remise est à vérifier sur Cyberlearn. Le modèle de départ du cours n’a pas été fourni. Aucun outil de test enseignant n’est destiné à être distribué aux étudiants ; les vérifications du projet ne dépendent pas de sa réception.
+Le modèle de départ du cours n’a pas été fourni. Aucun outil de test enseignant n’est destiné à être distribué aux étudiants ; les vérifications du projet ne dépendent pas de sa réception.
 
 ## Sources
 
