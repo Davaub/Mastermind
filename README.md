@@ -4,7 +4,7 @@ Code secret est un jeu de déduction pour une personne, inspiré du Mastermind. 
 
 **[Jouer en ligne](https://davaub.github.io/Mastermind/)** · **[Consulter le dépôt GitHub](https://github.com/Davaub/Mastermind)**
 
-## État actuel — 25 novembre 2026
+## État actuel — 8 décembre 2026
 
 Le jeu est publié sur GitHub Pages. Il comprend la saisie des propositions, les indices, l’historique, les règles et la nouvelle partie. L’API commune 0.2, qui permet de tester le jeu avec des instructions JavaScript, est intégrée à la même partie que l’interface visible.
 
@@ -12,7 +12,9 @@ Les parcours décrits ci-dessous ont réussi en local et sur le site public, not
 
 Le jeu fonctionne sans compte, serveur applicatif ni collecte de données personnelles. Il n’intègre aucun paiement, classement en ligne, service d’IA ou clé API.
 
-**Installation comme application Web (PWA) :** les fichiers du projet comprennent le nom « Code secret », une icône personnalisée, un guide et un QR code. Les contrôles locaux sont décrits plus bas ; l’installation réelle sur les appareils reste à vérifier sur le site publié. Le fonctionnement hors ligne et la gestion des mises à jour en arrière-plan ne sont pas développés.
+**Installation comme application Web (PWA) :** les fichiers du projet comprennent le nom « Code secret », une icône personnalisée, un guide et un QR code. L’étudiant a confirmé les parcours d’installation et d’utilisation sur iPhone 16 avec Safari et sur Windows avec Edge, décrits plus bas. L’installation sur Android n’a pas été essayée. Le fonctionnement hors ligne et la gestion des mises à jour en arrière-plan ne sont pas développés.
+
+Le 8 décembre, après un premier ajout depuis Safari utilisant une autre image, l’étudiant a confirmé l’icône correcte, le lancement depuis l’écran d’accueil et les actions principales sur son iPhone 16. La cause du premier affichage incorrect n’est pas établie.
 
 ## Jouer
 
@@ -99,6 +101,41 @@ Un refus de proposition renseigne `lastError` sans consommer d’essai. Un déma
 
 Les résultats ci-dessous distinguent les tests de Codex des retours de l’étudiant. Les identifiants courts comme `e0a9b55` permettent de retrouver une version dans Git. Les fichiers de logique `jeu.js`, `interface.js`, `api-test.js` et leurs deux fichiers de tests sont inchangés depuis cette version. L’ajout local de l’installation modifie la page, ses styles et le serveur de prévisualisation, avec des fichiers supplémentaires. La référence des essais publics du 21 novembre reste `fe19d1e`. Dans les tableaux, « 2/0 » signifie deux couleurs bien placées et aucune mal placée.
 
+### Installation sur iPhone : icône et lancement confirmés le 8 décembre 2026
+
+**Conditions connues :** iPhone 16, Safari, ajout après publication depuis le site public. **Attendu :** l’icône aux quatre pastilles sur fond vert. **Observé selon l’étudiant :** un aperçu ou une autre icône est utilisé. **Statut : échec signalé pour l’icône ; cause non déterminée.** La version d’iOS et l’apparence exacte de l’icône restent à préciser.
+
+Sur la version publiée correspondant aux fichiers de `ec34c10`, Codex a vérifié le 8 décembre que la page déclare bien une `apple-touch-icon`. Le PNG dédié se charge avec une réponse HTTP 200, le type `image/png`, une taille de 180 × 180 pixels et des pixels entièrement opaques. Les trois icônes PNG et le manifeste publics correspondent aux fichiers locaux. **Ces contrôles ont réussi, mais ne reproduisent pas l’ajout à l’écran d’accueil sur iPhone.**
+
+**Nouvel essai et résultat :** l’étudiant a ouvert directement le PNG dans Safari et confirmé qu’il montrait les quatre pastilles sur fond vert. Il a ensuite suivi le lien public `?verification=20261208#installer`, puis le parcours « Partager → Sur l’écran d’accueil ». Il a alors confirmé que l’icône correcte apparaissait sur l’iPhone. **Statut de ce nouvel essai : réussi selon le retour de l’étudiant pour l’affichage de l’icône.**
+
+**Essai depuis l’écran d’accueil :** l’étudiant a ensuite confirmé avoir réalisé les trois étapes proposées sur son **iPhone 16 avec Safari**, à partir de la version publique `ec34c10` : ajouter le jeu, l’ouvrir depuis son icône, puis essayer une proposition incomplète, une proposition complète et « Nouvelle partie ».
+
+| Comportement vérifié | Résultat attendu |
+| --- | --- |
+| Ouvrir le jeu depuis l’icône de l’écran d’accueil. | Le jeu se lance et ses commandes sont utilisables. |
+| Valider une proposition incomplète, puis une complète. | La première est refusée sans essai consommé ; la seconde ajoute un essai avec la proposition et ses indices. |
+| Utiliser « Nouvelle partie ». | Les choix, le compteur et l’historique sont réinitialisés ; le joueur peut recommencer. |
+
+**Résultat observé et statut :** l’étudiant confirme que les trois étapes ont fonctionné comme prévu depuis l’icône. **Réussi selon son retour pour ce parcours.** Aucun changement du code ou des images n’a été nécessaire. La conservation d’une ancienne image par Safari reste une hypothèse, pas une cause démontrée.
+
+**Limites :** les versions d’iOS et de Safari ne sont pas connues. Cet essai ne confirme pas le scan du QR code par l’appareil photo, le fonctionnement hors ligne ou les fins de partie au dixième essai dans l’application installée. Il porte uniquement sur l’iPhone ; l’essai Windows distinct figure ci-dessous. Aucun nouveau test du jeu n’a été exécuté par Codex lors de la consignation de ce retour.
+
+### Installation sur Windows avec Edge — 8 décembre 2026
+
+L’étudiant a réalisé les **sept étapes du parcours d’installation sur son ordinateur Windows avec Microsoft Edge**, depuis le site public, version de référence `ec34c10`. L’objectif était de vérifier l’installation, le nom et l’icône, puis de jouer après un lancement depuis Windows.
+
+| Comportement vérifié | Résultat attendu |
+| --- | --- |
+| Ouvrir le site, lancer l’installation et vérifier l’identité du jeu. | Le jeu est accessible ; l’installation propose le nom « Code secret » et les quatre pastilles sur fond vert. |
+| Fermer la fenêtre installée, puis rechercher et ouvrir Code secret dans Démarrer. | Le jeu se lance dans une fenêtre dédiée et ses commandes sont utilisables. |
+| Valider trois couleurs, puis compléter et valider les quatre emplacements. | La proposition incomplète est refusée avec une explication, sans essai ni historique ajouté ; la proposition complète ajoute un essai avec ses indices. |
+| Utiliser « Nouvelle partie ». | Les choix et l’historique sont effacés, le compteur revient à zéro et une nouvelle proposition est possible. |
+
+**Résultat observé et statut :** l’étudiant confirme que les sept étapes ont fonctionné comme prévu, avec le nom et l’icône corrects et un lancement réussi depuis le menu Démarrer. **Réussi selon son retour pour ce parcours.**
+
+**Limites :** la version de Windows (10 ou 11) et celle d’Edge n’ont pas été précisées. Cet essai ne vérifie pas l’installation avec les autres navigateurs ni les fins de partie au dixième essai depuis l’application Windows. Aucun nouveau test du jeu n’a été exécuté par Codex lors de la consignation de ce retour.
+
 ### Préparation de l’installation — 25 novembre 2026
 
 **Version :** fichiers locaux modifiés à partir de `1881dff`, avant sauvegarde et publication. **Environnement :** Windows, Node.js 24.22.3 et Edge 158.0.4370.33 sans interface visible, avec un profil de test séparé.
@@ -112,9 +149,9 @@ Le site public a répondu HTTP 200 mais ne liait encore ni manifeste ni icône d
 | Affichage et clavier. | Guide lisible sans débordement horizontal ; flèches et lien de retour conservés. | Contrôles réussis à 320, 390 et 1280 pixels ; captures du guide examinées. **Réussi sur ordinateur, pas sur téléphone réel à cette étape.** |
 | QR code. | Ouvrir l’adresse publique avec `#installer`. | Décodage correct du PNG à trois tailles et du QR affiché dans les captures à 390 et 1280 pixels. **Réussi par décodage logiciel ; appareil photo du téléphone non essayé.** |
 | Jeu, API et serveur local. | Refus sans essai, proposition valide cohérente avec l’API, nouveaux fichiers servis et fichiers privés refusés. | Trois couleurs refusées ; quatre rouges contre rouge, rouge, bleu, vert donnent 2 bien placées et 0 mal placée au premier essai. Les treize fichiers publics et la page racine se chargent ; les fichiers privés restent inaccessibles. **Réussi.** |
-| Installation réelle sur les appareils. | Scanner, installer, retrouver le nom et l’icône puis jouer depuis l’application. | **Non effectué** sur iPhone, Android ou ordinateur. Les contrôles techniques ci-dessus ne remplacent pas cet essai réel. |
+| Installation réelle sur les appareils. | Scanner, installer, retrouver le nom et l’icône puis jouer depuis l’application. | **Non effectué au 25 novembre.** Les parcours iPhone et Windows avec Edge ont ensuite été confirmés le 8 décembre, avec les limites décrites ci-dessus. Le scan réel du QR code et l’installation Android restent non vérifiés. |
 
-**Après publication :** sur iPhone 16 avec Safari, scanner le QR code, suivre le guide, vérifier le nom et l’icône, ouvrir l’application et essayer une proposition incomplète, une valide et une nouvelle partie. Sur ordinateur, vérifier les mêmes points après installation avec Edge ou Chrome. Noter les versions des navigateurs, les résultats et les éventuelles différences avant de conclure sur l’installation réelle.
+**Bilan des essais d’installation :** le lancement depuis l’écran d’accueil sur iPhone et depuis Démarrer sur Windows avec Edge, ainsi que les actions principales, sont confirmés par l’étudiant. Le scan du QR code avec l’appareil photo, l’installation Android et les autres navigateurs sur ordinateur restent non vérifiés. Ces limites ne sont pas des échecs constatés.
 
 ### Tests automatiques et contrôles de Codex
 
