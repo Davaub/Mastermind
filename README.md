@@ -144,7 +144,7 @@ Le 21 novembre, les cinq fichiers publics correspondaient à `cdb1b49`. L’outi
 Ces résultats reprennent les retours de l’étudiant, sans nouvel essai de Codex lors de leur rédaction. Les versions exactes de Windows, Firefox, iOS et Safari ne sont pas connues. Les essais des améliorations du 12 décembre figurent plus bas. Le [README sauvegardé dans `04b1e42`](https://github.com/Davaub/Mastermind/blob/04b1e42/README.md) conserve les parcours et mesures détaillés avant cette synthèse.
 
 <details>
-<summary>Lire la synthèse des essais de l’étudiant réalisés en novembre</summary>
+<summary>Lire la synthèse des essais de l’étudiant réalisés </summary>
 
 #### Premiers essais et utilisation au clavier — 12 novembre
 
