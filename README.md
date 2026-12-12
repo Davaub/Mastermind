@@ -146,7 +146,7 @@ Ces résultats reprennent les retours de l’étudiant, sans nouvel essai de Cod
 <details>
 <summary>Lire la synthèse des essais de l’étudiant réalisés </summary>
 
-#### Premiers essais et utilisation au clavier — 12 novembre
+#### Premiers essais et utilisation au clavier
 
 Les premiers essais concernaient `v0.1.0` corrigée ; le parcours clavier concernait `641a89c`. Les résultats ci-dessous sont ceux rapportés par l’étudiant.
 
@@ -162,23 +162,23 @@ L’étudiant a trouvé les informations claires. Au clavier, les flèches s’a
 
 **Limites :** le navigateur et la méthode de lancement du premier parcours n’ont pas été précisés. Cet essai initial ne vérifiait pas encore les adaptations du clavier.
 
-#### API et boutons du jeu en local — 17 et 21 novembre
+#### API et boutons du jeu en local
 
 Sur **Windows avec Firefox**, à `http://127.0.0.1:8000/?test=1`, les huit étapes du 17 novembre, à partir de `f8600ed` avant sauvegarde, puis les cinq étapes du 21 novembre sur `e0a9b55` ont réussi selon l’étudiant.
 
 Le parcours devait confirmer la configuration commune, puis les indices avec le secret rouge, rouge, bleu, vert : quatre rouges donnent **2 bien placées, 0 mal placée et un essai**. Une proposition incomplète devait être refusée sans essai supplémentaire ; le code exact devait gagner au deuxième essai ; « Nouvelle partie » devait remettre compteur, historique et erreur à zéro. Ces résultats ont été obtenus. Le second parcours a confirmé que les boutons et `getState()` décrivaient la même partie, avec la validation bloquée après la victoire. Ces essais concernaient uniquement le lancement local.
 
-#### Jeu publié sur iPhone 16 avec Safari — 21 novembre
+#### Jeu publié sur iPhone 16 avec Safari
 
 Sur le site public `fe19d1e`, l’étudiant a confirmé les cinq étapes : lire les règles et les noms des couleurs, faire refuser trois couleurs sans essai consommé, modifier puis valider quatre couleurs, consulter l’historique et recommencer. Les résultats correspondaient aux attendus, sans difficulté ni ouverture involontaire de liste après un toucher sur un bouton. L’API et les fins au dixième essai n’étaient pas testées dans ce parcours tactile.
 
-#### API sur le site public avec Firefox — 21 novembre
+#### API sur le site public avec Firefox
 
 Sur **Windows avec Firefox**, version `fe19d1e`, les sept étapes ont réussi sans différence entre l’API et l’écran. L’API était absente à l’adresse normale ; avec `?test=1`, elle annonçait la version 0.2 et les règles communes, en attente de démarrage.
 
 Avec le secret rouge, rouge, bleu, vert, proposer rouge, bleu, rouge, vert devait donner **2 bien placées, 2 mal placées et un essai**. Trois couleurs devaient donner `invalid-length` sans modifier la partie ; le code exact devait gagner au deuxième essai ; envoyer ensuite `null` devait donner `game-finished`. Ces résultats ont été obtenus, ainsi que le redémarrage et l’enregistrement dans l’API d’une proposition saisie avec les boutons.
 
-#### Victoire au dixième essai et défaite sur le site public — 21 novembre
+#### Victoire au dixième essai et défaite sur le site public
 
 Dans le même environnement et sur `fe19d1e`, les huit étapes avec un secret de quatre rouges ont réussi. Neuf propositions de quatre bleus devaient laisser la partie en cours, avec neuf résultats à 0/0. Une proposition d’un seul rouge devait être refusée sans consommer le dernier essai ; quatre rouges devaient ensuite gagner au dixième. Ces résultats ont été confirmés.
 
@@ -200,10 +200,6 @@ Le 21 novembre, `.node-local` désignait à nouveau un chemin devenu absent apr�
 
 **Ouverture involontaire d’une liste sur Safari.** Sur iPhone 16 avec Safari, toucher « Valider la proposition » ou « Nouvelle partie » ouvrait une liste de couleurs sur `6f39809`. Le retour systématique vers le premier emplacement a été retenu comme cause probable, sans reproduction du menu iOS par Codex. Le correctif `a299db8` réserve ce retour au clavier. Les contrôles sur ordinateur ont confirmé le maintien sur le bouton après un clic et le retour au clavier ; l’étudiant a ensuite confirmé la résolution sur iPhone, sur `c43d997`. **Réussi selon son retour**, puis recontrôlé dans le parcours tactile du 21 novembre.
 
-### Retrouver les détails des étapes antérieures
-
-Les anciens contrôles de J1 et les étapes intermédiaires restent dans le [README sauvegardé sur `576f9a7`](https://github.com/Davaub/Mastermind/blob/576f9a75c693daad7f2c39963e2ef35f0b1b09dc/README.md). Il conserve notamment les 27 tests du 12 novembre sur `c43d997`, puis les 29 tests de préparation du mode test, et les mesures d’affichage. La synthèse actuelle garde les résultats essentiels ; les essais de l’étudiant ci-dessus restent détaillés.
-
 ## Installation facultative et QR code
 
 Une **PWA** est une application Web que les navigateurs compatibles peuvent ajouter à l’écran d’accueil ou aux applications de l’ordinateur. Code secret utilise l’icône aux quatre pastilles sur fond vert, validée par l’étudiant. Le lien **« Installer le jeu sur mon appareil »** ouvre un guide dans le jeu ; un bouton apparaît si le navigateur fournit une invitation d’installation.
@@ -212,7 +208,7 @@ Sur iPhone, le guide indique **Safari → Partager → Sur l’écran d’accuei
 
 Le [QR code en PNG](images/qr-code.png) et sa [version SVG pour l’impression](images/qr-code.svg) pointent vers [le jeu public et son guide](https://davaub.github.io/Mastermind/#installer). Une connexion Internet reste nécessaire pour ouvrir le jeu ; une nouvelle ouverture ou un rechargement ne conserve pas la partie précédente.
 
-### Vérifications techniques de l’installation — 25 novembre
+### Vérifications techniques de l’installation
 
 <details>
 <summary>Consulter les contrôles techniques de l’installation et du QR code</summary>
@@ -223,7 +219,7 @@ Après publication de `ec34c10`, les treize fichiers publics répondaient HTTP 2
 
 </details>
 
-### Installation sur iPhone — 8 décembre
+### Installation sur iPhone
 
 Sur **iPhone 16 avec Safari**, version publique `ec34c10`, le premier ajout à l’écran d’accueil affichait une mauvaise icône. Codex a vérifié que le PNG public était conforme. L’étudiant l’a ouvert directement, puis a refait l’ajout depuis `?verification=20261208#installer` : l’icône aux quatre pastilles est alors apparue. Aucun code ni image n’a changé ; une ancienne image conservée par Safari reste une hypothèse, pas une cause établie.
 
@@ -231,7 +227,7 @@ Le parcours de trois étapes devait permettre d’ouvrir le jeu depuis cette ic�
 
 Les versions d’iOS et de Safari ne sont pas connues. Ce parcours ne vérifiait ni le scan du QR avec l’appareil photo, ni les fins au dixième essai dans l’application installée.
 
-### Installation sur Windows avec Edge — 8 décembre 2026
+### Installation sur Windows avec Edge
 
 Sur **Windows avec Microsoft Edge**, depuis le site public `ec34c10`, l’étudiant a confirmé les **sept étapes d’installation et d’utilisation**. Le nom « Code secret », l’icône aux quatre pastilles et la réouverture depuis le menu Démarrer dans une fenêtre dédiée correspondaient aux attendus.
 
@@ -239,15 +235,13 @@ Trois couleurs devaient être refusées sans essai ni historique ajouté. Une pr
 
 Les versions de Windows et d’Edge ne sont pas connues. L’installation avec d’autres navigateurs et les fins au dixième essai depuis l’application Windows n’ont pas été vérifiées dans ce parcours.
 
-## Limites et travail restant
+## Limites
 
 Les résultats valent pour les scénarios et environnements décrits. Ils ne garantissent pas l’absence de tout défaut. Les lecteurs d’écran, les autres téléphones et l’installation avec d’autres navigateurs sur ordinateur n’ont pas été essayés. L’ouverture des menus natifs n’a pas été confirmée avec l’outil de Codex. Les tests du tirage vérifient les couleurs possibles et les réinitialisations, sans étude statistique du hasard.
 
 Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service worker ») n’est ajouté : l’installation utilise le manifeste et `installation.js`, qui ne lit ni ne modifie la partie. Les icônes et le QR sont des fichiers du projet, sans service externe appelé par le jeu. Le scan du QR avec l’appareil photo et l’installation Android restent non vérifiés ; ce ne sont pas des échecs constatés.
 
-**Essai par une camarade : réalisé le 9 décembre 2026**, avec les résultats, les limites et les suites données ci-dessous. Selon la clarification du professeur transmise par l’étudiant le 21 novembre, un camarade doit tester **Code secret** pour recueillir ses remarques. Cette précision remplace la formulation du sujet PDF sur l’essai du jeu d’un camarade.
-
-## Essai du jeu par une camarade — 9 décembre 2026
+## Essai du jeu par une camarade
 
 Le 9 décembre 2026, une camarade de classe a testé le site public sur un ordinateur portable Acer sous Windows, avec Microsoft Edge. Elle indique avoir utilisé la souris et consulté les règles, sans explication orale.
 
@@ -257,7 +251,7 @@ Elle suggère d’afficher le code secret après une défaite et d’expliquer l
 
 Les versions de Windows, d’Edge et du jeu n’ont pas été relevées. L’utilisation déclarée étant la souris, cette fiche ne permet pas de confirmer un parcours entièrement au clavier. Ces essais ne vérifient pas non plus le calcul exact des indices avec un code connu.
 
-## Améliorations et vérifications du 12 décembre
+## Améliorations et vérifications
 
 L’étudiant a retenu les deux suggestions de sa camarade. Dans `7203b3a`, Codex a ajouté l’aide « Jouer au clavier » aux règles et l’affichage des quatre couleurs nommées après une défaite. Une nouvelle partie masque à nouveau le code.
 
