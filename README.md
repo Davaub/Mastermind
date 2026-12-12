@@ -254,12 +254,6 @@ Trois couleurs devaient être refusées sans essai ni historique ajouté. Une pr
 
 Les versions de Windows et d’Edge ne sont pas connues. L’installation avec d’autres navigateurs et les fins au dixième essai depuis l’application Windows n’ont pas été vérifiées dans ce parcours.
 
-## Limites
-
-Les résultats valent pour les scénarios et environnements décrits. Ils ne garantissent pas l’absence de tout défaut. Les lecteurs d’écran, les autres téléphones et l’installation avec d’autres navigateurs sur ordinateur n’ont pas été essayés. L’ouverture des menus natifs n’a pas été confirmée avec l’outil de Codex. Les tests du tirage vérifient les couleurs possibles et les réinitialisations, sans étude statistique du hasard.
-
-Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service worker ») n’est ajouté : l’installation utilise le manifeste et `installation.js`, qui ne lit ni ne modifie la partie. Les icônes et le QR sont des fichiers du projet, sans service externe appelé par le jeu. Le scan du QR avec l’appareil photo et l’installation Android restent non vérifiés ; ce ne sont pas des échecs constatés.
-
 ## Essai du jeu par une camarade
 
 Le 9 décembre 2026, une camarade de classe a testé le site public sur un ordinateur portable Acer sous Windows, avec Microsoft Edge. Elle indique avoir utilisé la souris et consulté les règles, sans explication orale.
@@ -293,6 +287,12 @@ Les **six étapes**, à `http://127.0.0.1:8000/` sans `?test=1`, devaient vérif
 Les **cinq étapes** portaient sur l’ouverture dans Safari, la lecture de l’aide, neuf essais incorrects avec le secret masqué, la défaite avec les quatre couleurs nommées et une nouvelle partie permettant de rejouer. **L’étudiant confirme tous les résultats attendus**, notamment les noms lisibles, les dix essais consultables, la validation bloquée après la défaite et l’absence d’ouverture involontaire de liste. Aucune difficulté n’a été signalée. La référence publiée était `78cc5d7`, avec les mêmes fichiers du jeu que `7203b3a`.
 
 Les versions exactes de Windows, Firefox, iOS et Safari n’ont pas été précisées. Ces retours n’ont pas été rejoués par Codex sur les appareils de l’étudiant. Le parcours iPhone vérifiait la lecture de l’aide, pas l’utilisation d’un clavier physique, du mode test ou de l’icône installée. La camarade n’a pas encore essayé les deux ajouts.
+
+## Limites
+
+Les résultats valent pour les scénarios et environnements décrits. Ils ne garantissent pas l’absence de tout défaut. Les lecteurs d’écran, les autres téléphones et l’installation avec d’autres navigateurs sur ordinateur n’ont pas été essayés. L’ouverture des menus natifs n’a pas été confirmée avec l’outil de Codex. Les tests du tirage vérifient les couleurs possibles et les réinitialisations, sans étude statistique du hasard.
+
+Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service worker ») n’est ajouté : l’installation utilise le manifeste et `installation.js`, qui ne lit ni ne modifie la partie. Les icônes et le QR sont des fichiers du projet, sans service externe appelé par le jeu. Le scan du QR avec l’appareil photo et l’installation Android restent non vérifiés ; ce ne sont pas des échecs constatés.
 
 ## Sources
 
