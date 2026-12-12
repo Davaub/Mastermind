@@ -18,7 +18,7 @@ function tirerCode(aleatoire) {
   return secret;
 }
 
-// L’état est interne au moteur ; le secret ne devra pas être affiché au joueur.
+// L’état reste interne au moteur ; l’interface décide quand montrer le code après la fin.
 export function creerPartieNonDemarree() {
   return { secret: null, essais: 0, historique: [], indices: null, statut: 'non-demarree' };
 }

@@ -15,6 +15,11 @@ const message = document.querySelector('#message');
 const historique = document.querySelector('#historique');
 const historiqueVide = document.querySelector('#historique-vide');
 const revenirProposition = document.querySelector('#revenir-proposition');
+const secret = document.querySelector('#secret');
+const codeCache = document.querySelector('#code-cache');
+const solution = document.querySelector('#solution');
+const codeRevele = document.querySelector('#code-revele');
+const aideSecret = document.querySelector('#aide-secret');
 let navigationClavier = false;
 
 // Suivre l’action réelle plutôt que le type d’appareil : un téléphone peut avoir un clavier.
@@ -104,6 +109,27 @@ function afficherHistorique() {
   });
 }
 
+function afficherSecret() {
+  // Le contrat commun interdit un affichage séparé de la solution en mode test.
+  const reveler = !modeTest && partie.statut === 'perdue';
+  codeCache.hidden = reveler;
+  solution.hidden = !reveler;
+  secret.dataset.revele = String(reveler);
+  secret.setAttribute('aria-label', reveler
+    ? 'Code secret révélé après la défaite'
+    : 'Le code secret comporte quatre couleurs cachées');
+  codeRevele.replaceChildren();
+  if (reveler) {
+    for (const couleur of partie.secret) {
+      const jeton = document.createElement('li');
+      jeton.className = 'jeton';
+      jeton.append(pastille(couleur), nomCouleur(couleur));
+      codeRevele.append(jeton);
+    }
+  }
+  aideSecret.hidden = reveler;
+}
+
 function afficherPartie() {
   const saisieIndisponible = partie.statut !== 'en-cours';
   compteur.textContent = String(partie.essais);
@@ -111,6 +137,7 @@ function afficherPartie() {
   valider.disabled = saisieIndisponible;
   etat.textContent = { 'non-demarree': 'À démarrer', 'en-cours': 'En cours', gagnee: 'Gagnée', perdue: 'Perdue' }[partie.statut];
   etat.dataset.statut = partie.statut;
+  afficherSecret();
   afficherHistorique();
 }
 
@@ -130,7 +157,8 @@ function proposerCouleurs(proposition) {
   if (partie.statut === 'gagnee') {
     afficherMessage(`Bravo ! Vous avez trouvé le code en ${partie.essais} essai${partie.essais > 1 ? 's' : ''}.`, 'victoire');
   } else if (partie.statut === 'perdue') {
-    afficherMessage('Partie perdue : les dix essais sont utilisés. Lancez une nouvelle partie pour réessayer.');
+    const indication = modeTest ? '' : ` Le code était : ${partie.secret.map(nomCouleur).join(', ')}.`;
+    afficherMessage(`Partie perdue : les dix essais sont utilisés.${indication} Lancez une nouvelle partie pour réessayer.`);
   } else {
     afficherMessage(`Essai ${partie.essais} enregistré. Consultez les indices et ajustez votre proposition.`);
   }

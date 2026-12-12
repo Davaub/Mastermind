@@ -8,7 +8,7 @@ Code secret est un jeu individuel de déduction inspiré du Mastermind : il faut
 
 Le jeu publié comprend les propositions modifiables, les indices, l’historique, les règles et la nouvelle partie. L’API commune 0.2 utilise la même partie que l’interface. Les essais décrits plus bas couvrent le jeu public avec Firefox sur Windows, le toucher sur iPhone 16 avec Safari et l’installation sur iPhone avec Safari et sur Windows avec Edge.
 
-**Restent à réaliser :** l’essai de Code secret par un camarade et la capsule vidéo. Le tag `final` sera créé après validation de la version à remettre.
+**Reste à réaliser :** la capsule vidéo. L’essai par une camarade est réalisé et consigné plus bas. Ses deux suggestions ont été intégrées, vérifiées par Codex et essayées par l’étudiant en local sur Windows avec Firefox le 12 décembre ; cette mise à jour n’est pas encore publiée. Le tag `final` sera créé après validation de la version à remettre.
 
 Le jeu ne nécessite ni compte ni serveur applicatif et ne collecte aucune donnée personnelle. Il n’intègre ni paiement, classement en ligne, service d’IA ou clé API. Le hors-ligne et les mises à jour en arrière-plan ne sont pas développés.
 
@@ -25,6 +25,8 @@ Les règles suivent l’annexe officielle **`code-couleurs-1.0`**, page 4 du [su
 - Une nouvelle partie effectue un nouveau tirage et remet les choix, le compteur, l’historique et les indices à zéro. Le hasard peut produire à nouveau le même secret.
 
 **Exemple officiel :** pour le secret rouge, rouge, bleu, vert, proposer quatre rouges donne **2 bien placées et 0 mal placée**. Les deux rouges du secret sont déjà comptés aux deux premières positions ; aucun ne reste pour les deux autres rouges proposés.
+
+**Ajout local du 12 décembre :** après une défaite dans le jeu normal, le code est affiché avec le nom des couleurs. Une nouvelle partie le masque à nouveau. En mode test commun (`?test=1`), il reste masqué, conformément au contrat de l’API. Ce choix d’affichage est expliqué dans les suites données au retour de la camarade.
 
 Chaque couleur est accompagnée de son nom pour pouvoir l’identifier autrement que par son apparence.
 
@@ -262,9 +264,45 @@ Les résultats valent pour les scénarios et environnements décrits. Ils ne gar
 
 Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service worker ») n’est ajouté : l’installation utilise le manifeste et `installation.js`, qui ne lit ni ne modifie la partie. Les icônes et le QR sont des fichiers du projet, sans service externe appelé par le jeu. Le scan du QR avec l’appareil photo et l’installation Android restent non vérifiés ; ce ne sont pas des échecs constatés.
 
-**Essai par un camarade : non effectué.** Selon la clarification du professeur transmise par l’étudiant le 21 novembre, un camarade doit tester **Code secret** pour recueillir ses remarques. Cette précision remplace la formulation du sujet PDF sur l’essai du jeu d’un camarade. Noter la date, la version, l’appareil, le navigateur, les actions essayées et les remarques ; expliquer ensuite les améliorations retenues ou les raisons de conserver un comportement.
+**Essai par une camarade : réalisé le 9 décembre 2026**, avec les résultats, les limites et les suites données ci-dessous. Selon la clarification du professeur transmise par l’étudiant le 21 novembre, un camarade doit tester **Code secret** pour recueillir ses remarques. Cette précision remplace la formulation du sujet PDF sur l’essai du jeu d’un camarade.
 
-## Essai du jeu par un camarade — à compléter
+## Essai du jeu par une camarade — 9 décembre 2026
+
+Le 9 décembre 2026, une camarade de classe a testé le site public sur un ordinateur portable Acer sous Windows, avec Microsoft Edge. Elle indique avoir utilisé la souris et consulté les règles, sans explication orale.
+
+Elle a trouvé le jeu fluide et simple à prendre en main. Une proposition incomplète a été refusée avec une explication, sans modifier le compteur ni l’historique. Une proposition complète a correctement enregistré les choix définitifs et affiché les deux nombres d’indices. Les propositions précédentes sont restées consultables et « Nouvelle partie » a réinitialisé le jeu. Les commandes et les résultats ont été jugés lisibles, sans ouverture involontaire de liste.
+
+Elle suggère d’afficher le code secret après une défaite et d’expliquer les commandes du clavier dans les règles.
+
+Les versions de Windows, d’Edge et du jeu n’ont pas été relevées. L’utilisation déclarée étant la souris, cette fiche ne permet pas de confirmer un parcours entièrement au clavier. Ces essais ne vérifient pas non plus le calcul exact des indices avec un code connu.
+
+### Suites données — 12 décembre 2026
+
+L’étudiant a retenu les deux suggestions. Codex a ajouté une aide « Jouer au clavier » dans les règles : Tab, Maj+Tab, flèches et Entrée. Dans le jeu normal, le code est désormais révélé uniquement après une défaite, avec quatre couleurs nommées dans l’ordre. Une nouvelle partie efface cette solution et masque à nouveau le code. Ces ajouts restent locaux, sans publication à ce stade.
+
+Le mode test commun conserve le secret masqué, même après une défaite : le contrat 0.2 interdit un affichage séparé de la solution et son ajout aux réponses de l’API. Pour le jeu normal, révéler le code après la fin est un choix de l’étudiant. L’annexe indique que la combinaison reste « fixe et cachée », sans préciser le comportement après la fin ; cette interprétation n’a pas été confirmée par le professeur.
+
+**Vérifications de Codex : réussies** sur les fichiers locaux du 12 décembre, à partir de `985329f` avec les modifications non encore sauvegardées dans un commit. Sous Windows, les **47 tests du moteur et de l’API ont réussi** avec Node.js 24.24.0. Les **12 contrôles locaux dans Edge 158.0.4370.61 sans interface visible** ont également réussi sous le chemin `/Mastermind/` :
+
+- Le code devait rester masqué au démarrage et pendant les neuf premiers essais, puis apparaître après la dixième erreur : comportement obtenu, avec les noms, les répétitions et l’ordre corrects. Deux codes ont permis de contrôler les six couleurs.
+- Une nouvelle partie devait effacer la solution, remettre compteur et historique à zéro et permettre de rejouer : comportement obtenu. La victoire au dixième essai et le blocage après la fin restent fonctionnels.
+- En mode test, une défaite devait conserver le masquage, sans secret dans les réponses de l’API : comportement obtenu, y compris après un refus et un redémarrage. Un démarrage invalide a conservé l’écran précédent.
+- Les commandes décrites dans l’aide devaient rester utilisables : flèches en boucle, Tab, Maj+Tab et activation par Entrée ont fonctionné. La solution et les règles n’ont pas débordé aux largeurs simulées de 320 et 390 pixels ; les captures ont été examinées. Aucune erreur JavaScript n’a été relevée.
+
+Ces contrôles de Codex concernent la version locale et des fenêtres de navigateur simulant de petites largeurs. L’essai réel de l’étudiant sur ordinateur est décrit ci-dessous. Les deux ajouts n’ont pas encore été essayés sur le site public, sur un vrai téléphone ou à nouveau par la camarade.
+
+### Essai des améliorations par l’étudiant — 12 décembre 2026
+
+L’étudiant a suivi les **six étapes du parcours local sur Windows avec Firefox**, à `http://127.0.0.1:8000/`, sans `?test=1`. Il confirme que tout a fonctionné comme prévu, que l’aide au clavier est claire et qu’il n’a rencontré aucune difficulté :
+
+1. Ouvrir le jeu local et recharger les fichiers : le jeu est accessible.
+2. Consulter « Jouer au clavier » dans les règles : les commandes sont expliquées et le texte est lisible.
+3. Essayer Tab, Maj+Tab, les flèches en boucle et Entrée : les déplacements, le choix des couleurs et la validation correspondent à l’aide.
+4. Atteindre neuf propositions incorrectes : la partie continue et le code reste masqué.
+5. Valider une dixième proposition incorrecte : la défaite affiche le code avec les noms des quatre couleurs dans l’ordre ; les dix essais restent consultables et la validation est bloquée.
+6. Lancer une nouvelle partie, puis valider une proposition complète : la solution disparaît, le compteur et l’historique sont remis à zéro, puis le jeu accepte un nouvel essai.
+
+**Résultat observé : les six étapes ont réussi selon l’étudiant, sans écart signalé par rapport aux résultats attendus.** L’essai porte sur les fichiers locaux du 12 décembre, à partir de `985329f` avec les améliorations non encore sauvegardées dans un commit. Les versions exactes de Windows et de Firefox n’ont pas été précisées. Ce retour ne vérifie ni la publication, ni le mode test commun, ni l’utilisation sur téléphone ; Codex n’a pas rejoué le parcours lors de sa consignation.
 
 ## Reprendre le projet et remettre J2
 
@@ -280,12 +318,9 @@ Le hors-ligne n’est pas développé. Aucun gestionnaire de cache (« service w
 
 Le travail suit **Cadrer → Confier → Examiner → Vérifier → Documenter** et se poursuit dans `main`, qui fournit le site public. Aucun commit, tag, envoi ou publication sans accord de l’étudiant. Le [tag `jalon-1`](https://github.com/Davaub/Mastermind/tree/jalon-1) conserve J1 ; son document Word a été préparé, mais le dépôt sur Cyberlearn n’est pas confirmé ici.
 
-**J2 : 18 décembre 2026 au soir**, à l’heure indiquée sur Cyberlearn. Les deux activités personnelles restantes sont :
+**J2 : 18 décembre 2026 au soir**, à l’heure indiquée sur Cyberlearn. L’essai par une camarade est réalisé et consigné ci-dessus. Il reste à enregistrer une capsule individuelle de **4 à 5 minutes**, écran et voix : montrer le jeu et une règle vérifiée, expliquer un test et une correction, justifier une décision avec Codex et une limite réelle.
 
-1. Faire tester le jeu par un camarade et recueillir ses remarques avec la fiche préparée.
-2. Enregistrer une capsule individuelle de **4 à 5 minutes**, écran et voix : montrer le jeu et une règle vérifiée, expliquer un test et une correction, justifier une décision avec Codex et une limite réelle.
-
-Après le retour du camarade, examiner les remarques avec Codex, décider des modifications, les vérifier et compléter le README. Avec l’accord de l’étudiant, sauvegarder, publier et créer le **tag `final`**, encore absent, sur la version réellement retenue. Vérifier aussi que la vidéo correspond à cette version.
+Les deux améliorations issues du retour de la camarade sont réalisées, vérifiées localement par Codex et essayées avec succès par l’étudiant sur Windows avec Firefox. Il reste à valider leur publication, puis à les vérifier sur le site public. Avec l’accord de l’étudiant, sauvegarder, publier et créer le **tag `final`**, encore absent, sur la version réellement retenue. Vérifier aussi que la vidéo correspond à cette version.
 
 Le document préparatoire **`jalon2_aubert.docx`**, conservé hors du dépôt public, contient les deux liens et indique que `final` reste à créer. Il sera finalisé après cette étape. L’étudiant déposera ensuite le Word et, séparément, la vidéo sur **Cyberlearn** ; la vidéo et les conversations restent hors de GitHub public.
 

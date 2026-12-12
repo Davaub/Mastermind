@@ -39,9 +39,13 @@
               <span class="etat" id="etat">En cours</span>
             </div>
 
-            <div class="secret" aria-label="Le code secret comporte quatre couleurs cachées">
-              <div class="code-cache" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span></div>
-              <p>Le code reste caché.<br><strong>Les indices vous guident.</strong></p>
+            <div class="secret" id="secret" role="group" aria-label="Le code secret comporte quatre couleurs cachées">
+              <div class="code-cache" id="code-cache" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+              <div id="solution" hidden>
+                <p class="surtitre">Le code était :</p>
+                <ol class="combinaison" id="code-revele" aria-label="Code secret, de gauche à droite"></ol>
+              </div>
+              <p id="aide-secret">Le code reste caché.<br><strong>Les indices vous guident.</strong></p>
             </div>
 
             <div class="palette">
@@ -114,6 +118,9 @@
               <li>Vous gagnez avec quatre couleurs bien placées, même au dixième essai. Après dix propositions incorrectes, la partie est perdue.</li>
             </ol>
             <p>Après la fin, vos essais restent consultables. « Nouvelle partie » tire un code et efface essais, historique et indices.</p>
+            <p>Après une défaite, le code secret est affiché avec le nom de ses couleurs pour vous permettre de le comparer à vos essais. Il est à nouveau caché dès la nouvelle partie. En mode test commun, le code reste masqué.</p>
+            <h2>Jouer au clavier</h2>
+            <p>Utilisez <strong>Tab</strong> pour passer d’une commande à la suivante et <strong>Maj+Tab</strong> pour revenir en arrière. Dans un emplacement de couleur, les <strong>flèches</strong> permettent de changer de couleur sans ouvrir la liste. Le parcours recommence après la dernière couleur. Appuyez sur <strong>Entrée</strong> pour activer un bouton ou un lien.</p>
           </div>
         </details>
         <details class="regles installation" id="installer">
