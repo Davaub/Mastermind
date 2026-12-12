@@ -8,7 +8,7 @@ Code secret est un jeu individuel de déduction inspiré du Mastermind : il faut
 
 Le jeu publié comprend les propositions modifiables, les indices, l’historique, les règles et la nouvelle partie. L’API commune 0.2 utilise la même partie que l’interface. Les essais décrits plus bas couvrent le jeu public avec Firefox sur Windows, le toucher sur iPhone 16 avec Safari et l’installation sur iPhone avec Safari et sur Windows avec Edge.
 
-**Reste à réaliser :** la capsule vidéo. L’essai par une camarade est réalisé et consigné plus bas. Ses deux suggestions ont été intégrées, essayées par l’étudiant en local sur Windows avec Firefox, puis publiées et vérifiées par Codex sur le site public le 12 décembre. Le tag `final` sera créé après validation de la version à remettre.
+**Reste à réaliser :** la capsule vidéo. L’essai par une camarade est réalisé et consigné plus bas. Ses deux suggestions ont été intégrées, essayées par l’étudiant en local sur Windows avec Firefox, puis publiées et vérifiées par Codex sur le site public le 12 décembre. L’étudiant a également confirmé leur fonctionnement sur le site public avec son iPhone 16 et Safari. Le tag `final` sera créé après validation de la version à remettre.
 
 Le jeu ne nécessite ni compte ni serveur applicatif et ne collecte aucune donnée personnelle. Il n’intègre ni paiement, classement en ligne, service d’IA ou clé API. Le hors-ligne et les mises à jour en arrière-plan ne sont pas développés.
 
@@ -289,7 +289,7 @@ Le mode test commun conserve le secret masqué, même après une défaite : le c
 - En mode test, une défaite devait conserver le masquage, sans secret dans les réponses de l’API : comportement obtenu, y compris après un refus et un redémarrage. Un démarrage invalide a conservé l’écran précédent.
 - Les commandes décrites dans l’aide devaient rester utilisables : flèches en boucle, Tab, Maj+Tab et activation par Entrée ont fonctionné. La solution et les règles n’ont pas débordé aux largeurs simulées de 320 et 390 pixels ; les captures ont été examinées. Aucune erreur JavaScript n’a été relevée.
 
-Ces contrôles de Codex concernent la version locale et des fenêtres de navigateur simulant de petites largeurs. L’essai réel de l’étudiant sur ordinateur et les vérifications publiques sont décrits ci-dessous. Les deux ajouts n’ont pas encore été essayés sur un vrai téléphone ou à nouveau par la camarade.
+Ces contrôles de Codex concernent la version locale et des fenêtres de navigateur simulant de petites largeurs. Les essais réels de l’étudiant sur ordinateur et iPhone, ainsi que les vérifications publiques, sont décrits ci-dessous. La camarade n’a pas encore essayé les deux ajouts.
 
 ### Essai des améliorations par l’étudiant — 12 décembre 2026
 
@@ -312,6 +312,18 @@ Sous Windows avec **Edge 158.0.4370.61 sans interface visible**, les **12 contr�
 
 Les tirages ont été préparés uniquement dans le navigateur de contrôle pour connaître les résultats attendus, sans modifier les fichiers publiés. Les captures à petite largeur ont été examinées, sans débordement constaté à 320 et 390 pixels. Ces vérifications ne constituent ni un nouvel essai public de l’étudiant avec Firefox, ni un essai sur un vrai téléphone.
 
+### Essai des améliorations sur iPhone par l’étudiant — 12 décembre 2026
+
+Sur son **iPhone 16 avec Safari**, l’étudiant a suivi les **cinq étapes sur le site public**, à l’adresse normale sans `?test=1`. La version de référence publiée au moment du parcours est `78cc5d7`, qui conserve les fichiers du jeu de `7203b3a` :
+
+1. Ouvrir le site et recharger la page : le jeu est accessible.
+2. Lire « Jouer au clavier » dans les règles : l’aide est lisible, sans texte coupé ni déplacement horizontal nécessaire.
+3. Atteindre neuf propositions incorrectes : le code reste masqué et la validation n’ouvre pas involontairement une liste de couleurs.
+4. Valider la dixième proposition incorrecte : le code apparaît avec les quatre couleurs nommées dans l’ordre ; les noms sont lisibles, les dix essais restent consultables et la validation est désactivée.
+5. Toucher « Nouvelle partie », puis valider une proposition complète : la solution disparaît, les points d’interrogation reviennent, le compteur et l’historique sont réinitialisés et il est possible de rejouer, sans ouverture involontaire de liste.
+
+**Résultat observé : les cinq étapes ont réussi selon l’étudiant, sans difficulté signalée.** Il confirme explicitement la lisibilité des noms des couleurs révélées. Les résultats correspondent aux attendus du parcours. Les versions d’iOS et de Safari n’ont pas été précisées. Cet essai tactile vérifie la lecture de l’aide, pas les commandes avec un clavier physique ; il ne vérifie ni le mode test commun ni le lancement depuis l’icône installée. Codex n’a pas rejoué ce parcours sur téléphone.
+
 ## Reprendre le projet et remettre J2
 
 | Fichier | Rôle |
@@ -328,7 +340,7 @@ Le travail suit **Cadrer → Confier → Examiner → Vérifier → Documenter**
 
 **J2 : 18 décembre 2026 au soir**, à l’heure indiquée sur Cyberlearn. L’essai par une camarade est réalisé et consigné ci-dessus. Il reste à enregistrer une capsule individuelle de **4 à 5 minutes**, écran et voix : montrer le jeu et une règle vérifiée, expliquer un test et une correction, justifier une décision avec Codex et une limite réelle.
 
-Les deux améliorations issues du retour de la camarade sont sauvegardées et publiées dans `7203b3a`, après l’essai local réussi de l’étudiant. Codex les a également vérifiées sur le site public. Après validation de la version réellement retenue et avec l’accord de l’étudiant, créer le **tag `final`**, encore absent. Vérifier aussi que la vidéo correspond à cette version.
+Les deux améliorations issues du retour de la camarade sont sauvegardées et publiées dans `7203b3a`, après l’essai local réussi de l’étudiant. Codex les a également vérifiées sur le site public, puis l’étudiant a confirmé les cinq étapes sur son iPhone 16 avec Safari. Après validation de la version réellement retenue et avec l’accord de l’étudiant, créer le **tag `final`**, encore absent. Vérifier aussi que la vidéo correspond à cette version.
 
 Le document préparatoire **`jalon2_aubert.docx`**, conservé hors du dépôt public, contient les deux liens et indique que `final` reste à créer. Il sera finalisé après cette étape. L’étudiant déposera ensuite le Word et, séparément, la vidéo sur **Cyberlearn** ; la vidéo et les conversations restent hors de GitHub public.
 
