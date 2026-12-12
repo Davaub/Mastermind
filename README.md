@@ -109,9 +109,28 @@ Les états `not-started`, `playing`, `won` et `lost` signifient « à démarrer 
 
 Les versions connues sont indiquées avec les résultats des essais. Les références comme `fe19d1e` permettent de retrouver dans l’historique Git les fichiers utilisés à ce moment-là.
 
+### Lien entre les vérifications et la version finale
+
+Au moment du contrôle du 12 décembre, le [tag `final`](https://github.com/Davaub/Mastermind/tree/final) désignait `8a660c9`. La comparaison Git confirme que les fichiers du jeu sont identiques à ceux de `7203b3a` et `78cc5d7` ; seules les révisions du README ont changé. Les essais suivants portent donc sur le même code que cette version finale :
+
+| Vérification | Version et environnement réellement testés | Résultat conservé |
+| --- | --- | --- |
+| API 0.2 et interface sur le site public. | `7203b3a`, le 12 décembre, avec Edge 158.0.4370.61 sous Windows, par Codex. | Les 12 contrôles publics ont réussi ; les résultats détaillés figurent dans « Améliorations et vérifications ». |
+| Utilisation tactile sur le site public. | `78cc5d7`, le 12 décembre, avec un iPhone 16 et Safari, par l’étudiant. | Les cinq étapes ont réussi, avec les noms des couleurs révélées lisibles et aucune difficulté signalée. |
+
+Le 12 décembre, Codex a aussi comparé les cinq fichiers publics `index.html`, `style.css`, `interface.js`, `jeu.js` et `api-test.js` avec `8a660c9` : tous répondaient HTTP 200 et avaient un contenu identique. Cette comparaison rattache les essais à la version finale ; elle ne constitue pas une nouvelle exécution des parcours API ou iPhone.
+
+### Parcours Tab dans Firefox après le rapport J1
+
+Le rapport J1 du 1er décembre signalait, pour K01 dans Firefox à 1280 × 900, un retour à une commande déjà visitée avant d’atteindre celle recherchée. Le 12 décembre, l’étudiant a refait le parcours sur le **site public, avec Firefox sous Windows**, version de référence `8a660c9`.
+
+**Attendu :** atteindre les quatre positions puis « Valider la proposition » avec Tab, choisir les couleurs et enregistrer une proposition complète. **Observé :** Tab a bien parcouru les quatre positions puis le bouton ; la proposition a ajouté un essai. Le focus est revenu à la première position après la validation, comme prévu pour préparer l’essai suivant.
+
+**Statut : réussi selon l’étudiant ; l’écart K01 n’a pas été reproduit dans ce parcours.** Les versions de Windows et de Firefox et la taille de la fenêtre n’ont pas été précisées. Le contrôle direct de Firefox par Codex a été bloqué par son outil de contrôle de Windows. La cause du constat automatisé du 1er décembre reste indéterminée ; le code n’a pas été modifié lors de cette vérification.
+
 ### Contrôles de Codex
 
-Les 47 tests automatiques du moteur et de l’API ont encore réussi le 12 décembre. Les contrôles de cette dernière version sont décrits dans la partie « Améliorations et vérifications du 12 décembre ». Le volet ci-dessous conserve les résultats antérieurs et la commande permettant de relancer les tests.
+Les 47 tests automatiques du moteur et de l’API ont encore réussi le 12 décembre. Les contrôles de cette dernière version sont décrits dans la partie « Améliorations et vérifications ». Le volet ci-dessous conserve les résultats antérieurs et la commande permettant de relancer les tests.
 
 <details>
 <summary>Consulter les contrôles de Codex de novembre et la commande des tests</summary>
